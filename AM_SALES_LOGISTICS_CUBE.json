@@ -1,0 +1,1488 @@
+{
+  "definitions": {
+    "AM_SALES_LOGISTICS_CUBE": {
+      "kind": "entity",
+      "@EndUserText.label": "Sales and Logistics Executive Cube",
+      "elements": {
+        "PRODUCT_ID": {
+          "@EndUserText.label": "Product ID",
+          "@ObjectModel.foreignKey.association": {
+            "=": "_PRODUCT_ID"
+          }
+        },
+        "_PRODUCT_ID": {
+          "type": "cds.Association",
+          "on": [
+            {
+              "ref": [
+                "PRODUCT_ID"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "_PRODUCT_ID",
+                "PRODUCT_ID"
+              ]
+            }
+          ],
+          "target": "PRODUCT_DIM",
+          "@EndUserText.label": "Product ID"
+        },
+        "DATE": {
+          "@EndUserText.label": "Posting Date"
+        },
+        "STORE_ID": {
+          "@EndUserText.label": "Store ID"
+        },
+        "PRODUCT_NAME_Product_ID": {
+          "@EndUserText.label": "PRODUCT_NAME",
+          "@Analytics.navigationAttributeRef": [
+            "_PRODUCT_ID",
+            "PRODUCT_NAME"
+          ]
+        },
+        "SUB_CATEGORY_Product_ID": {
+          "@EndUserText.label": "SUB_CATEGORY",
+          "@Analytics.navigationAttributeRef": [
+            "_PRODUCT_ID",
+            "SUB_CATEGORY"
+          ]
+        },
+        "CATEGORY_Product_ID": {
+          "@EndUserText.label": "CATEGORY",
+          "@Analytics.navigationAttributeRef": [
+            "_PRODUCT_ID",
+            "CATEGORY"
+          ]
+        },
+        "CURRENCY_CODE": {
+          "@EndUserText.label": "Currency Code"
+        },
+        "TRANSACTION_ID": {
+          "@EndUserText.label": "Transaction ID"
+        },
+        "REGION": {
+          "@EndUserText.label": "Region"
+        },
+        "CITY": {
+          "@EndUserText.label": "City"
+        },
+        "STORE_NAME": {
+          "@EndUserText.label": "Store Name"
+        },
+        "MANAGER_EMAIL": {
+          "@EndUserText.label": "Manager Email"
+        },
+        "QUANTITY": {
+          "@EndUserText.label": "Sold Quantity",
+          "@AnalyticsDetails.measureType": {
+            "#": "BASE"
+          }
+        },
+        "PRICE": {
+          "@EndUserText.label": "Product Price",
+          "@AnalyticsDetails.measureType": {
+            "#": "BASE"
+          }
+        },
+        "REVENUE": {
+          "@EndUserText.label": "Revenue",
+          "@AnalyticsDetails.measureType": {
+            "#": "BASE"
+          }
+        },
+        "PROFIT_MARGIN_EST": {
+          "@EndUserText.label": "Estimated Profit Margin",
+          "@AnalyticsDetails.measureType": {
+            "#": "BASE"
+          }
+        },
+        "TAX_AMOUNT": {
+          "@EndUserText.label": "Tax Amount (20%)",
+          "@AnalyticsDetails.measureType": {
+            "#": "BASE"
+          }
+        },
+        "REVENUE_LAPTOPS": {
+          "@EndUserText.label": "Laptop Segment Revenue",
+          "@AnalyticsDetails.measureType": {
+            "#": "RESTRICTION"
+          }
+        }
+      },
+      "@ObjectModel.modelingPattern": {
+        "#": "ANALYTICAL_CUBE"
+      },
+      "@ObjectModel.supportedCapabilities": [
+        {
+          "#": "ANALYTICAL_PROVIDER"
+        },
+        {
+          "#": "_DWC_AM_EDITABLE_DIMENSION_NAMES"
+        }
+      ],
+      "@DataWarehouse.editorType": {
+        "#": "DWCQueryModelEditor"
+      },
+      "@DataWarehouse.hanaCatalog.viewType": {
+        "#": "CALCULATION_VIEW"
+      },
+      "query": {
+        "SELECT": {
+          "from": {
+            "ref": [
+              {
+                "id": "Sales_view",
+                "args": {
+                  "IP_MIN_REVENUE": {
+                    "param": true,
+                    "ref": [
+                      "IP_MIN_REVENUE"
+                    ]
+                  }
+                }
+              }
+            ],
+            "as": "Sales_view"
+          },
+          "columns": [
+            {
+              "ref": [
+                "Sales_view",
+                "PRODUCT_ID"
+              ],
+              "as": "PRODUCT_ID"
+            },
+            {
+              "ref": [
+                "_PRODUCT_ID"
+              ]
+            },
+            {
+              "ref": [
+                "Sales_view",
+                "DATE"
+              ],
+              "as": "DATE"
+            },
+            {
+              "ref": [
+                "Sales_view",
+                "STORE_ID"
+              ],
+              "as": "STORE_ID"
+            },
+            {
+              "ref": [
+                "_PRODUCT_ID",
+                "PRODUCT_NAME"
+              ],
+              "as": "PRODUCT_NAME_Product_ID"
+            },
+            {
+              "ref": [
+                "_PRODUCT_ID",
+                "SUB_CATEGORY"
+              ],
+              "as": "SUB_CATEGORY_Product_ID"
+            },
+            {
+              "ref": [
+                "_PRODUCT_ID",
+                "CATEGORY"
+              ],
+              "as": "CATEGORY_Product_ID"
+            },
+            {
+              "ref": [
+                "Sales_view",
+                "CURRENCY_CODE"
+              ],
+              "as": "CURRENCY_CODE"
+            },
+            {
+              "ref": [
+                "Sales_view",
+                "TRANSACTION_ID"
+              ],
+              "as": "TRANSACTION_ID"
+            },
+            {
+              "ref": [
+                "Sales_view",
+                "REGION"
+              ],
+              "as": "REGION"
+            },
+            {
+              "ref": [
+                "Sales_view",
+                "CITY"
+              ],
+              "as": "CITY"
+            },
+            {
+              "ref": [
+                "Sales_view",
+                "STORE_NAME"
+              ],
+              "as": "STORE_NAME"
+            },
+            {
+              "ref": [
+                "Sales_view",
+                "MANAGER_EMAIL"
+              ],
+              "as": "MANAGER_EMAIL"
+            },
+            {
+              "ref": [
+                "Sales_view",
+                "QUANTITY"
+              ],
+              "as": "QUANTITY"
+            },
+            {
+              "ref": [
+                "Sales_view",
+                "PRICE"
+              ],
+              "as": "PRICE"
+            },
+            {
+              "ref": [
+                "Sales_view",
+                "REVENUE"
+              ],
+              "as": "REVENUE"
+            },
+            {
+              "ref": [
+                "Sales_view",
+                "PROFIT_MARGIN_EST"
+              ],
+              "as": "PROFIT_MARGIN_EST"
+            },
+            {
+              "ref": [
+                "Sales_view",
+                "TAX_AMOUNT"
+              ],
+              "as": "TAX_AMOUNT"
+            },
+            {
+              "xpr": [
+                "case",
+                "when",
+                {
+                  "ref": [
+                    "$projection",
+                    "SUB_CATEGORY_Product_ID"
+                  ]
+                },
+                "=",
+                {
+                  "val": "Laptops"
+                },
+                "then",
+                {
+                  "ref": [
+                    "$projection",
+                    "REVENUE"
+                  ]
+                },
+                "end"
+              ],
+              "as": "REVENUE_LAPTOPS"
+            }
+          ],
+          "mixin": {
+            "_PRODUCT_ID": {
+              "type": "cds.Association",
+              "on": [
+                {
+                  "ref": [
+                    "$projection",
+                    "PRODUCT_ID"
+                  ]
+                },
+                "=",
+                {
+                  "ref": [
+                    "_PRODUCT_ID",
+                    "PRODUCT_ID"
+                  ]
+                }
+              ],
+              "target": "PRODUCT_DIM"
+            }
+          }
+        }
+      },
+      "params": {
+        "IP_MIN_REVENUE": {
+          "@EndUserText.label": "Minimum Revenue Threshold",
+          "default": 0,
+          "@AnalyticsDetails.query.variableSequence": 1
+        }
+      },
+      "_meta": {
+        "dependencies": {
+          "folderAssignment": "Folder_JOHMWJYG"
+        }
+      }
+    },
+    "PRODUCT_DIM": {
+      "kind": "entity",
+      "@ObjectModel.supportedCapabilities": [
+        {
+          "#": "ANALYTICAL_DIMENSION"
+        }
+      ],
+      "elements": {
+        "PRODUCT_ID": {
+          "@EndUserText.label": "PRODUCT_ID",
+          "type": "cds.String",
+          "length": 5000,
+          "key": true,
+          "notNull": true,
+          "@Analytics.dimension": true
+        },
+        "PRODUCT_NAME": {
+          "@EndUserText.label": "PRODUCT_NAME",
+          "type": "cds.String",
+          "length": 5000,
+          "@Analytics.dimension": true
+        },
+        "SUB_CATEGORY": {
+          "@EndUserText.label": "SUB_CATEGORY",
+          "type": "cds.String",
+          "length": 5000,
+          "@Analytics.dimension": true
+        },
+        "CATEGORY": {
+          "@EndUserText.label": "CATEGORY",
+          "type": "cds.String",
+          "length": 5000,
+          "@Analytics.dimension": true
+        }
+      },
+      "@EndUserText.label": "PRODUCT_DIM",
+      "@ObjectModel.modelingPattern": {
+        "#": "ANALYTICAL_DIMENSION"
+      },
+      "@Hierarchy.leveled": [
+        {
+          "name": "H_PRODUCT_STRUCTURE",
+          "label": "Product Commercial Structure",
+          "levels": [
+            {
+              "element": {
+                "=": "CATEGORY"
+              }
+            },
+            {
+              "element": {
+                "=": "SUB_CATEGORY"
+              }
+            },
+            {
+              "element": {
+                "=": "PRODUCT_NAME"
+              }
+            }
+          ]
+        }
+      ],
+      "@DataWarehouse.dataSource.schema": "EPAM_COMMON#WRG_T3V6TLKUT60PEJRS",
+      "@DataWarehouse.dataSource.entity": "sap.dataset.conf_ae936803-0be3-44f8-a779-cdd05907e24f_view",
+      "_meta": {
+        "dependencies": {
+          "folderAssignment": "Folder_JOHMWJYG"
+        }
+      }
+    },
+    "STORE_DIM": {
+      "kind": "entity",
+      "@ObjectModel.supportedCapabilities": [
+        {
+          "#": "ANALYTICAL_DIMENSION"
+        }
+      ],
+      "elements": {
+        "STORE_ID": {
+          "@EndUserText.label": "STORE_ID",
+          "type": "cds.String",
+          "length": 5000,
+          "key": true,
+          "notNull": true,
+          "@Analytics.dimension": true
+        },
+        "STORE_NAME": {
+          "@EndUserText.label": "STORE_NAME",
+          "type": "cds.String",
+          "length": 5000,
+          "@Analytics.dimension": true
+        },
+        "CITY": {
+          "@EndUserText.label": "CITY",
+          "type": "cds.String",
+          "length": 5000,
+          "@Analytics.dimension": true
+        },
+        "REGION": {
+          "@EndUserText.label": "REGION",
+          "type": "cds.String",
+          "length": 5000,
+          "@Analytics.dimension": true
+        },
+        "MANAGER_EMAIL": {
+          "@EndUserText.label": "MANAGER_EMAIL",
+          "type": "cds.String",
+          "length": 5000,
+          "@Analytics.dimension": true
+        }
+      },
+      "@EndUserText.label": "STORE_DIM",
+      "@ObjectModel.modelingPattern": {
+        "#": "ANALYTICAL_DIMENSION"
+      },
+      "@Hierarchy.leveled": [
+        {
+          "name": "H_STORE_GEOGRAPHY",
+          "label": "Global Store Geography",
+          "levels": [
+            {
+              "element": {
+                "=": "REGION"
+              }
+            },
+            {
+              "element": {
+                "=": "CITY"
+              }
+            },
+            {
+              "element": {
+                "=": "STORE_NAME"
+              }
+            }
+          ]
+        }
+      ],
+      "@DataWarehouse.dataSource.schema": "EPAM_COMMON#WRG_T3V6TLKUT60PEJRS",
+      "@DataWarehouse.dataSource.entity": "sap.dataset.conf_63f7744b-c63a-44c7-b174-865a70346bd2_view",
+      "_meta": {
+        "dependencies": {
+          "folderAssignment": "Folder_JOHMWJYG"
+        }
+      }
+    },
+    "SALES_FACT": {
+      "kind": "entity",
+      "@ObjectModel.supportedCapabilities": [
+        {
+          "#": "DATA_STRUCTURE"
+        }
+      ],
+      "elements": {
+        "TRANSACTION_ID": {
+          "@EndUserText.label": "TRANSACTION_ID",
+          "type": "cds.String",
+          "length": 5000,
+          "key": true
+        },
+        "DATE": {
+          "@EndUserText.label": "DATE",
+          "type": "cds.Date"
+        },
+        "PRODUCT_ID": {
+          "@EndUserText.label": "PRODUCT_ID",
+          "type": "cds.String",
+          "length": 5000
+        },
+        "STORE_ID": {
+          "@EndUserText.label": "STORE_ID",
+          "type": "cds.String",
+          "length": 5000
+        },
+        "QUANTITY": {
+          "@EndUserText.label": "QUANTITY",
+          "type": "cds.Integer64"
+        },
+        "PRICE": {
+          "@EndUserText.label": "PRICE",
+          "precision": 10,
+          "scale": 2,
+          "type": "cds.Decimal"
+        },
+        "REVENUE": {
+          "@EndUserText.label": "REVENUE",
+          "precision": 10,
+          "scale": 2,
+          "type": "cds.Decimal"
+        },
+        "CURRENCY_CODE": {
+          "@EndUserText.label": "Currency Code",
+          "type": "cds.String",
+          "length": 100,
+          "default": {
+            "val": "USD"
+          },
+          "@Semantics.currencyCode": true
+        }
+      },
+      "@EndUserText.label": "SALES_FACT",
+      "@ObjectModel.modelingPattern": {
+        "#": "ANALYTICAL_FACT"
+      },
+      "@DataWarehouse.dataSource.schema": "EPAM_COMMON#WRG_T3V6TLKUT60PEJRS",
+      "@DataWarehouse.dataSource.entity": "sap.dataset.conf_70ec0f8c-ae12-4b5a-9551-580b9c787950_view",
+      "_meta": {
+        "dependencies": {
+          "folderAssignment": "Folder_JOHMWJYG"
+        }
+      }
+    },
+    "DAC_MAPPING": {
+      "kind": "entity",
+      "@ObjectModel.supportedCapabilities": [
+        {
+          "#": "DATA_STRUCTURE"
+        }
+      ],
+      "elements": {
+        "USER_EMAIL": {
+          "@EndUserText.label": "USER_EMAIL",
+          "type": "cds.String",
+          "length": 5000,
+          "key": true,
+          "notNull": true
+        },
+        "REGION": {
+          "@EndUserText.label": "REGION",
+          "type": "cds.String",
+          "length": 5000,
+          "key": true,
+          "notNull": true
+        }
+      },
+      "@EndUserText.label": "DAC_MAPPING",
+      "@ObjectModel.modelingPattern": {
+        "#": "DATA_STRUCTURE"
+      },
+      "@DataWarehouse.dataSource.schema": "EPAM_COMMON#WRG_T3V6TLKUT60PEJRS",
+      "@DataWarehouse.dataSource.entity": "sap.dataset.conf_6218c7c8-623f-4454-907d-7698d0acfbaa_view",
+      "@DataWarehouse.primaryKey.indexType": {
+        "#": "INVERTED_INDIVIDUAL"
+      },
+      "_meta": {
+        "dependencies": {
+          "folderAssignment": "Folder_JOHMWJYG"
+        }
+      }
+    },
+    "DAC_REGIONAL_SECURITY": {
+      "@DataWarehouse.dataAccessControl.definition": {
+        "principalElement": "USER_EMAIL",
+        "sourceEntity": "DAC_MAPPING"
+      },
+      "kind": "entity",
+      "@EndUserText.label": "Regional Sales Security Policy",
+      "@DataWarehouse.businessDefinition.contact": "",
+      "elements": {
+        "REGION": {
+          "length": 5000,
+          "@EndUserText.label": "Region",
+          "type": "cds.String"
+        }
+      },
+      "_meta": {
+        "dependencies": {
+          "folderAssignment": "Folder_JOHMWJYG"
+        }
+      }
+    },
+    "Sales_view": {
+      "kind": "entity",
+      "elements": {
+        "TRANSACTION_ID": {
+          "@EndUserText.label": "Transaction ID",
+          "type": "cds.String",
+          "length": 5000,
+          "key": true,
+          "notNull": true
+        },
+        "DATE": {
+          "@EndUserText.label": "Posting Date",
+          "type": "cds.Date"
+        },
+        "PRODUCT_ID": {
+          "@EndUserText.label": "Product ID",
+          "type": "cds.String",
+          "length": 5000,
+          "@ObjectModel.foreignKey.association": {
+            "=": "_PRODUCT_D"
+          }
+        },
+        "QUANTITY": {
+          "@EndUserText.label": "Sold Quantity",
+          "type": "cds.Integer64",
+          "@AnalyticsDetails.measureType": {
+            "#": "BASE"
+          },
+          "@Aggregation.default": {
+            "#": "SUM"
+          }
+        },
+        "PRICE": {
+          "@EndUserText.label": "Product Price",
+          "precision": 10,
+          "scale": 2,
+          "type": "cds.Decimal",
+          "@AnalyticsDetails.measureType": {
+            "#": "BASE"
+          },
+          "@Semantics.amount.currencyCode": {
+            "=": "CURRENCY_CODE"
+          },
+          "@Aggregation.default": {
+            "#": "SUM"
+          }
+        },
+        "REVENUE": {
+          "@EndUserText.label": "Revenue",
+          "precision": 10,
+          "scale": 2,
+          "type": "cds.Decimal",
+          "@AnalyticsDetails.measureType": {
+            "#": "BASE"
+          },
+          "@Semantics.amount.currencyCode": {
+            "=": "CURRENCY_CODE"
+          },
+          "@Aggregation.default": {
+            "#": "SUM"
+          }
+        },
+        "PROFIT_MARGIN_EST": {
+          "@EndUserText.label": "Estimated Profit Margin",
+          "type": "cds.Double",
+          "@AnalyticsDetails.measureType": {
+            "#": "BASE"
+          },
+          "@Semantics.amount.currencyCode": {
+            "=": "CURRENCY_CODE"
+          },
+          "@Aggregation.default": {
+            "#": "SUM"
+          }
+        },
+        "TAX_AMOUNT": {
+          "@EndUserText.label": "Tax Amount (20%)",
+          "type": "cds.Double",
+          "@AnalyticsDetails.measureType": {
+            "#": "BASE"
+          },
+          "@Semantics.amount.currencyCode": {
+            "=": "CURRENCY_CODE"
+          },
+          "@Aggregation.default": {
+            "#": "SUM"
+          }
+        },
+        "CURRENCY_CODE": {
+          "@EndUserText.label": "Currency Code",
+          "type": "cds.String",
+          "length": 100,
+          "@Semantics.currencyCode": true
+        },
+        "REGION": {
+          "@EndUserText.label": "Region",
+          "type": "cds.String",
+          "length": 5000,
+          "@Analytics.dimension": true
+        },
+        "CITY": {
+          "@EndUserText.label": "City",
+          "type": "cds.String",
+          "length": 5000,
+          "@Analytics.dimension": true
+        },
+        "STORE_ID": {
+          "@EndUserText.label": "Store ID",
+          "type": "cds.String",
+          "length": 5000
+        },
+        "STORE_NAME": {
+          "@EndUserText.label": "Store Name",
+          "type": "cds.String",
+          "length": 5000,
+          "@Analytics.dimension": true
+        },
+        "MANAGER_EMAIL": {
+          "@EndUserText.label": "Manager Email",
+          "type": "cds.String",
+          "length": 5000,
+          "@Analytics.dimension": true
+        },
+        "_PRODUCT_D": {
+          "type": "cds.Association",
+          "on": [
+            {
+              "ref": [
+                "PRODUCT_ID"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "_PRODUCT_D",
+                "PRODUCT_ID"
+              ]
+            }
+          ],
+          "target": "PRODUCT_DIM",
+          "@EndUserText.label": "CV_SALES to PRODUCT_DIM"
+        }
+      },
+      "query": {
+        "SELECT": {
+          "from": {
+            "SELECT": {
+              "from": {
+                "join": "left",
+                "cardinality": {
+                  "min": 1,
+                  "max": 1
+                },
+                "args": [
+                  {
+                    "SELECT": {
+                      "from": {
+                        "SELECT": {
+                          "from": {
+                            "ref": [
+                              "SALES_FACT"
+                            ]
+                          },
+                          "columns": [
+                            {
+                              "ref": [
+                                "SALES_FACT",
+                                "TRANSACTION_ID"
+                              ],
+                              "key": true
+                            },
+                            {
+                              "ref": [
+                                "SALES_FACT",
+                                "DATE"
+                              ]
+                            },
+                            {
+                              "ref": [
+                                "SALES_FACT",
+                                "PRODUCT_ID"
+                              ]
+                            },
+                            {
+                              "ref": [
+                                "SALES_FACT",
+                                "STORE_ID"
+                              ]
+                            },
+                            {
+                              "ref": [
+                                "SALES_FACT",
+                                "QUANTITY"
+                              ]
+                            },
+                            {
+                              "ref": [
+                                "SALES_FACT",
+                                "PRICE"
+                              ]
+                            },
+                            {
+                              "ref": [
+                                "SALES_FACT",
+                                "REVENUE"
+                              ]
+                            },
+                            {
+                              "xpr": [
+                                {
+                                  "ref": [
+                                    "SALES_FACT",
+                                    "REVENUE"
+                                  ]
+                                },
+                                "*",
+                                {
+                                  "val": 0.2
+                                }
+                              ],
+                              "as": "TAX_AMOUNT"
+                            },
+                            {
+                              "xpr": [
+                                {
+                                  "ref": [
+                                    "SALES_FACT",
+                                    "REVENUE"
+                                  ]
+                                },
+                                "-",
+                                {
+                                  "xpr": [
+                                    {
+                                      "ref": [
+                                        "SALES_FACT",
+                                        "QUANTITY"
+                                      ]
+                                    },
+                                    "*",
+                                    {
+                                      "xpr": [
+                                        {
+                                          "ref": [
+                                            "SALES_FACT",
+                                            "PRICE"
+                                          ]
+                                        },
+                                        "*",
+                                        {
+                                          "val": 0.6
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ],
+                              "as": "PROFIT_MARGIN_EST"
+                            },
+                            {
+                              "ref": [
+                                "SALES_FACT",
+                                "CURRENCY_CODE"
+                              ]
+                            }
+                          ]
+                        },
+                        "as": "CCs"
+                      },
+                      "columns": [
+                        {
+                          "ref": [
+                            "TRANSACTION_ID"
+                          ],
+                          "key": true
+                        },
+                        {
+                          "ref": [
+                            "DATE"
+                          ]
+                        },
+                        {
+                          "ref": [
+                            "PRODUCT_ID"
+                          ]
+                        },
+                        {
+                          "ref": [
+                            "STORE_ID"
+                          ]
+                        },
+                        {
+                          "ref": [
+                            "QUANTITY"
+                          ]
+                        },
+                        {
+                          "ref": [
+                            "PRICE"
+                          ]
+                        },
+                        {
+                          "ref": [
+                            "REVENUE"
+                          ]
+                        },
+                        {
+                          "ref": [
+                            "TAX_AMOUNT"
+                          ]
+                        },
+                        {
+                          "ref": [
+                            "PROFIT_MARGIN_EST"
+                          ]
+                        },
+                        {
+                          "ref": [
+                            "CURRENCY_CODE"
+                          ]
+                        }
+                      ],
+                      "where": [
+                        {
+                          "ref": [
+                            "CCs",
+                            "QUANTITY"
+                          ]
+                        },
+                        ">",
+                        {
+                          "val": 0
+                        },
+                        "and",
+                        {
+                          "ref": [
+                            "CCs",
+                            "PRICE"
+                          ]
+                        },
+                        ">",
+                        {
+                          "val": 0
+                        },
+                        "and",
+                        {
+                          "ref": [
+                            "CCs",
+                            "REVENUE"
+                          ]
+                        },
+                        ">=",
+                        {
+                          "ref": [
+                            "IP_MIN_REVENUE"
+                          ],
+                          "param": true
+                        }
+                      ]
+                    },
+                    "as": "Filter 1"
+                  },
+                  {
+                    "ref": [
+                      "STORE_DIM"
+                    ],
+                    "as": "STORE_DIM"
+                  }
+                ],
+                "on": [
+                  {
+                    "ref": [
+                      "Filter 1",
+                      "STORE_ID"
+                    ]
+                  },
+                  "=",
+                  {
+                    "ref": [
+                      "STORE_DIM",
+                      "STORE_ID"
+                    ]
+                  }
+                ]
+              },
+              "columns": [
+                {
+                  "ref": [
+                    "Filter 1",
+                    "TRANSACTION_ID"
+                  ],
+                  "key": true
+                },
+                {
+                  "ref": [
+                    "Filter 1",
+                    "DATE"
+                  ]
+                },
+                {
+                  "ref": [
+                    "STORE_DIM",
+                    "STORE_NAME"
+                  ]
+                },
+                {
+                  "ref": [
+                    "Filter 1",
+                    "PRODUCT_ID"
+                  ]
+                },
+                {
+                  "ref": [
+                    "STORE_DIM",
+                    "CITY"
+                  ]
+                },
+                {
+                  "ref": [
+                    "Filter 1",
+                    "STORE_ID"
+                  ]
+                },
+                {
+                  "ref": [
+                    "STORE_DIM",
+                    "REGION"
+                  ]
+                },
+                {
+                  "ref": [
+                    "Filter 1",
+                    "QUANTITY"
+                  ]
+                },
+                {
+                  "ref": [
+                    "STORE_DIM",
+                    "MANAGER_EMAIL"
+                  ]
+                },
+                {
+                  "ref": [
+                    "Filter 1",
+                    "PRICE"
+                  ]
+                },
+                {
+                  "ref": [
+                    "Filter 1",
+                    "REVENUE"
+                  ]
+                },
+                {
+                  "ref": [
+                    "Filter 1",
+                    "TAX_AMOUNT"
+                  ]
+                },
+                {
+                  "ref": [
+                    "Filter 1",
+                    "PROFIT_MARGIN_EST"
+                  ]
+                },
+                {
+                  "ref": [
+                    "Filter 1",
+                    "CURRENCY_CODE"
+                  ]
+                }
+              ]
+            },
+            "as": "Left_Join_to_STORE_DIM"
+          },
+          "columns": [
+            {
+              "ref": [
+                "TRANSACTION_ID"
+              ],
+              "key": true
+            },
+            {
+              "ref": [
+                "DATE"
+              ]
+            },
+            {
+              "ref": [
+                "PRODUCT_ID"
+              ]
+            },
+            {
+              "ref": [
+                "QUANTITY"
+              ]
+            },
+            {
+              "ref": [
+                "PRICE"
+              ]
+            },
+            {
+              "ref": [
+                "REVENUE"
+              ]
+            },
+            {
+              "ref": [
+                "PROFIT_MARGIN_EST"
+              ]
+            },
+            {
+              "ref": [
+                "TAX_AMOUNT"
+              ]
+            },
+            {
+              "ref": [
+                "CURRENCY_CODE"
+              ]
+            },
+            {
+              "ref": [
+                "REGION"
+              ]
+            },
+            {
+              "ref": [
+                "CITY"
+              ]
+            },
+            {
+              "ref": [
+                "STORE_ID"
+              ]
+            },
+            {
+              "ref": [
+                "STORE_NAME"
+              ]
+            },
+            {
+              "ref": [
+                "MANAGER_EMAIL"
+              ]
+            },
+            {
+              "ref": [
+                "_PRODUCT_D"
+              ]
+            }
+          ],
+          "mixin": {
+            "_PRODUCT_D": {
+              "on": [
+                {
+                  "ref": [
+                    "$projection",
+                    "PRODUCT_ID"
+                  ]
+                },
+                "=",
+                {
+                  "ref": [
+                    "_PRODUCT_D",
+                    "PRODUCT_ID"
+                  ]
+                }
+              ],
+              "target": "PRODUCT_DIM",
+              "type": "cds.Association"
+            }
+          }
+        }
+      },
+      "@ObjectModel.supportedCapabilities": [
+        {
+          "#": "DATA_STRUCTURE"
+        }
+      ],
+      "@EndUserText.label": "Sales view",
+      "@ObjectModel.modelingPattern": {
+        "#": "ANALYTICAL_FACT"
+      },
+      "params": {
+        "IP_MIN_REVENUE": {
+          "@EndUserText.label": "Minimum Revenue Threshold",
+          "precision": 10,
+          "scale": 2,
+          "type": "cds.Decimal",
+          "default": "0.00"
+        }
+      },
+      "@DataWarehouse.consumption.external": false,
+      "@DataWarehouse.dataAccessControl.usage": [
+        {
+          "on": [
+            {
+              "ref": [
+                "REGION"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "DAC_REGIONAL_SECURITY",
+                "REGION"
+              ]
+            }
+          ],
+          "target": "DAC_REGIONAL_SECURITY"
+        }
+      ],
+      "_meta": {
+        "dependencies": {
+          "folderAssignment": "Folder_JOHMWJYG"
+        }
+      }
+    }
+  },
+  "version": {
+    "csn": "1.0"
+  },
+  "meta": {
+    "creator": "CDS Compiler v1.19.2"
+  },
+  "businessLayerDefinitions": {
+    "AM_SALES_LOGISTICS_CUBE": {
+      "identifier": {
+        "key": "AM_SALES_LOGISTICS_CUBE"
+      },
+      "text": "Sales and Logistics Executive Cube",
+      "sourceModel": {
+        "factSources": {
+          "Sales_view": {
+            "text": "Sales view",
+            "dataEntity": {
+              "key": "Sales_view"
+            },
+            "parameterMappings": {
+              "IP_MIN_REVENUE": {
+                "mappingType": "AnalyticModelSourceParameterMappingType.MapToSourceParameter",
+                "variableName": "IP_MIN_REVENUE"
+              }
+            }
+          }
+        },
+        "dimensionSources": {
+          "_PRODUCT_ID": {
+            "text": "Product ID",
+            "dataEntity": {
+              "key": "PRODUCT_DIM"
+            },
+            "associationContexts": [
+              {
+                "sourceKey": "Sales_view",
+                "sourceType": "AnalyticModelSourceType.Fact",
+                "associationSteps": [
+                  "_PRODUCT_D"
+                ]
+              }
+            ],
+            "technicalAffix": {
+              "text": "_Product_ID",
+              "type": "AnalyticModelDimensionAffixType.SUFFIX"
+            }
+          }
+        }
+      },
+      "exposedAssociations": {},
+      "attributes": {
+        "DATE": {
+          "attributeType": "AnalyticModelAttributeType.FactSourceAttribute",
+          "attributeMapping": {
+            "Sales_view": {
+              "key": "DATE"
+            }
+          },
+          "text": "Posting Date",
+          "duplicated": false
+        },
+        "PRODUCT_ID": {
+          "attributeType": "AnalyticModelAttributeType.FactSourceAttribute",
+          "attributeMapping": {
+            "Sales_view": {
+              "key": "PRODUCT_ID"
+            }
+          },
+          "text": "Product ID",
+          "duplicated": false,
+          "usedForDimensionSourceKey": "_PRODUCT_ID"
+        },
+        "STORE_ID": {
+          "attributeType": "AnalyticModelAttributeType.FactSourceAttribute",
+          "attributeMapping": {
+            "Sales_view": {
+              "key": "STORE_ID"
+            }
+          },
+          "text": "Store ID",
+          "duplicated": false
+        },
+        "PRODUCT_NAME_Product_ID": {
+          "attributeType": "AnalyticModelAttributeType.DimensionSourceAttribute",
+          "sourceKey": "_PRODUCT_ID",
+          "key": "PRODUCT_NAME",
+          "text": "PRODUCT_NAME",
+          "duplicated": false
+        },
+        "SUB_CATEGORY_Product_ID": {
+          "attributeType": "AnalyticModelAttributeType.DimensionSourceAttribute",
+          "sourceKey": "_PRODUCT_ID",
+          "key": "SUB_CATEGORY",
+          "text": "SUB_CATEGORY",
+          "duplicated": false
+        },
+        "CATEGORY_Product_ID": {
+          "attributeType": "AnalyticModelAttributeType.DimensionSourceAttribute",
+          "sourceKey": "_PRODUCT_ID",
+          "key": "CATEGORY",
+          "text": "CATEGORY",
+          "duplicated": false
+        },
+        "CURRENCY_CODE": {
+          "text": "Currency Code",
+          "attributeMapping": {
+            "Sales_view": {
+              "key": "CURRENCY_CODE"
+            }
+          },
+          "attributeType": "AnalyticModelAttributeType.FactSourceAttribute",
+          "duplicated": false
+        },
+        "TRANSACTION_ID": {
+          "text": "Transaction ID",
+          "attributeMapping": {
+            "Sales_view": {
+              "key": "TRANSACTION_ID"
+            }
+          },
+          "attributeType": "AnalyticModelAttributeType.FactSourceAttribute",
+          "duplicated": false
+        },
+        "REGION": {
+          "text": "Region",
+          "attributeMapping": {
+            "Sales_view": {
+              "key": "REGION"
+            }
+          },
+          "attributeType": "AnalyticModelAttributeType.FactSourceAttribute",
+          "duplicated": false
+        },
+        "CITY": {
+          "text": "City",
+          "attributeMapping": {
+            "Sales_view": {
+              "key": "CITY"
+            }
+          },
+          "attributeType": "AnalyticModelAttributeType.FactSourceAttribute",
+          "duplicated": false
+        },
+        "STORE_NAME": {
+          "text": "Store Name",
+          "attributeMapping": {
+            "Sales_view": {
+              "key": "STORE_NAME"
+            }
+          },
+          "attributeType": "AnalyticModelAttributeType.FactSourceAttribute",
+          "duplicated": false
+        },
+        "MANAGER_EMAIL": {
+          "text": "Manager Email",
+          "attributeMapping": {
+            "Sales_view": {
+              "key": "MANAGER_EMAIL"
+            }
+          },
+          "attributeType": "AnalyticModelAttributeType.FactSourceAttribute",
+          "duplicated": false
+        }
+      },
+      "measures": {
+        "QUANTITY": {
+          "text": "Sold Quantity",
+          "isAuxiliary": false,
+          "measureType": "AnalyticModelMeasureType.FactSourceMeasure",
+          "measureMapping": {
+            "Sales_view": {
+              "key": "QUANTITY"
+            }
+          }
+        },
+        "PRICE": {
+          "text": "Product Price",
+          "isAuxiliary": false,
+          "measureType": "AnalyticModelMeasureType.FactSourceMeasure",
+          "measureMapping": {
+            "Sales_view": {
+              "key": "PRICE"
+            }
+          }
+        },
+        "REVENUE": {
+          "text": "Revenue",
+          "isAuxiliary": false,
+          "measureType": "AnalyticModelMeasureType.FactSourceMeasure",
+          "measureMapping": {
+            "Sales_view": {
+              "key": "REVENUE"
+            }
+          }
+        },
+        "PROFIT_MARGIN_EST": {
+          "text": "Estimated Profit Margin",
+          "isAuxiliary": false,
+          "measureType": "AnalyticModelMeasureType.FactSourceMeasure",
+          "measureMapping": {
+            "Sales_view": {
+              "key": "PROFIT_MARGIN_EST"
+            }
+          }
+        },
+        "TAX_AMOUNT": {
+          "text": "Tax Amount (20%)",
+          "isAuxiliary": false,
+          "measureType": "AnalyticModelMeasureType.FactSourceMeasure",
+          "measureMapping": {
+            "Sales_view": {
+              "key": "TAX_AMOUNT"
+            }
+          }
+        },
+        "REVENUE_LAPTOPS": {
+          "text": "Laptop Segment Revenue",
+          "measureType": "AnalyticModelMeasureType.RestrictedMeasure",
+          "isAuxiliary": false,
+          "key": "REVENUE",
+          "constantSelectionType": "AnalyticModelConstantSelectionType.None",
+          "formula": "[0] = [1]",
+          "formulaRaw": "SUB_CATEGORY_Product_ID = 'Laptops'",
+          "elements": {
+            "0": {
+              "operandType": "AnalyticModelRestrictedMeasureOperandType.Attribute",
+              "key": "SUB_CATEGORY_Product_ID"
+            },
+            "1": {
+              "operandType": "AnalyticModelRestrictedMeasureOperandType.ConstantValue",
+              "value": "Laptops"
+            }
+          }
+        }
+      },
+      "crossCalculations": {},
+      "version": "1.7.2",
+      "supportedCapabilities": {},
+      "variables": {
+        "IP_MIN_REVENUE": {
+          "parameterType": "AnalyticModelParameterType.Input",
+          "text": "Minimum Revenue Threshold",
+          "defaultValue": "0.00",
+          "variableProcessingType": "AnalyticModelVariableProcessingType.ManualInput",
+          "order": 1
+        }
+      },
+      "dataAccessControls": {}
+    }
+  },
+  "editorSettings": {
+    "Sales_view": {
+      "editor": {
+        "lastModifier": "GRAPHICALVIEWBUILDER",
+        "default": "GRAPHICALVIEWBUILDER"
+      },
+      "uiModel": "{\"contents\":{\"4e1a8693-e5fb-4acb-a3c4-300e27db31f2\":{\"classDefinition\":\"sap.cdw.querybuilder.Model\",\"name\":\"Sales_view\",\"label\":\"Sales view\",\"modificationDate\":1782986611067,\"deploymentDate\":1782986629681,\"#objectStatus\":\"1\",\"output\":\"639e5a57-c30b-4f4a-82d8-c83c04697429\",\"nodes\":{\"639e5a57-c30b-4f4a-82d8-c83c04697429\":{\"name\":\"Sales_view\"},\"22ded33e-9b7d-4c50-b976-87cb87481ba4\":{\"name\":\"SALES_FACT\"},\"81ef7f8d-a5b3-422c-9a63-bdfd51cc6a13\":{\"name\":\"PRODUCT_DIM\"},\"35284417-b0ad-4091-8155-8f19473716af\":{\"name\":\"CCs\"},\"379a28b4-6956-420a-a762-c9d435cef46f\":{\"name\":\"Projection 1\"},\"cb7def6d-b6ea-413c-9411-edd6c34f9bd5\":{\"name\":\"Filter 1\"},\"b338277a-94e2-4a4b-a4e7-11d44669ac98\":{\"name\":\"STORE_DIM\"},\"91559401-9b84-451b-8644-d64cb5e394f0\":{\"name\":\"Left_Join_to_STORE_DIM\"},\"bf08d902-30d0-4ce9-a747-c1522fcca279\":{\"name\":\"Projection 2\"},\"3f7a1df7-69f2-44e5-bb5b-d7ad0dd7e1f3\":{\"name\":\"DAC_REGIONAL_SECURITY\"}},\"associations\":{\"db1cea97-80ba-44af-8834-d741ac14de94\":{\"name\":\"_PRODUCT_D\"}},\"diagrams\":{\"5a2bb843-ca67-4018-bb84-b6df5cef71ec\":{}}},\"639e5a57-c30b-4f4a-82d8-c83c04697429\":{\"classDefinition\":\"sap.cdw.querybuilder.Output\",\"name\":\"Sales_view\",\"type\":\"graphicView\",\"isDeltaOutboundOn\":false,\"isDeletionVector\":false,\"isPinToMemoryEnabled\":false,\"dataCategory\":\"SQLFACT\",\"isAllowConsumption\":false,\"isRestrictAccess\":true,\"modificationDate\":1782986611067,\"deploymentDate\":1782986629681,\"#objectStatus\":\"1\",\"elements\":{\"3b213459-d831-4fdc-9234-a60e9f80eb02\":{\"name\":\"TRANSACTION_ID\"},\"54589720-ac52-4d63-9bb9-de2408469d2a\":{\"name\":\"DATE\"},\"c528ea66-a254-4f57-8898-99bdc2e29511\":{\"name\":\"PRODUCT_ID\"},\"a9d514cb-a2f3-4ed6-adf1-25256518f1e1\":{\"name\":\"QUANTITY\"},\"b5603e3b-18b8-42b7-b948-79f801a6b859\":{\"name\":\"PRICE\"},\"d8b21f9a-b7ce-4244-abb2-7b55950f1840\":{\"name\":\"REVENUE\"},\"96f8e1d7-3a16-4333-847c-1c6522d63add\":{\"name\":\"Calculated_1\"},\"2c21f28d-6594-4482-8192-6ae5928e4d60\":{\"name\":\"Calculated_2\"},\"96a4da47-aecd-419f-ae5d-ba341eda751b\":{\"name\":\"CURRENCY_CODE\"},\"65a9ff14-2487-4cb2-9852-83784310a8a0\":{\"name\":\"STORE_NAME\"},\"258c421b-0089-4f3c-b7d2-1b88e508eeac\":{\"name\":\"CITY\"},\"487e66e5-ca7a-49f4-8d68-b50c3b0df361\":{\"name\":\"REGION\"},\"bb613fd2-ee00-4b8e-8276-7362b70d0b14\":{\"name\":\"MANAGER_EMAIL\"},\"aa6e3e26-17de-43b0-be5b-f7ba380279c7\":{\"name\":\"STORE_ID\"}},\"viewDataAccessControls\":{\"eb2af216-daa5-4711-b385-2f5828b436fd\":{\"name\":\"DAC_REGIONAL_SECURITY\"}},\"parameters\":{\"086d0301-e21f-4110-88cc-298532ca23df\":{\"name\":\"IP_MIN_REVENUE\"}},\"associations\":{\"db1cea97-80ba-44af-8834-d741ac14de94\":{\"name\":\"_PRODUCT_D\"}}},\"22ded33e-9b7d-4c50-b976-87cb87481ba4\":{\"classDefinition\":\"sap.cdw.querybuilder.Entity\",\"name\":\"SALES_FACT\",\"label\":\"SALES_FACT\",\"type\":9,\"isDeltaOutboundOn\":false,\"isDeletionVector\":false,\"isPinToMemoryEnabled\":false,\"dataCategory\":\"SQLFACT\",\"isAllowConsumption\":false,\"isHiddenInUi\":false,\"modificationDate\":1782943463665,\"deploymentDate\":1782943486932,\"#objectStatus\":\"1\",\"elements\":{\"57a4cb95-331c-452f-bb10-c0a9c56d690f\":{\"name\":\"TRANSACTION_ID\"},\"86ec6e5a-0e96-44fd-9d3e-20c2e44b4e92\":{\"name\":\"DATE\"},\"6b036a1a-62f7-4db6-b7f3-af47bf1fbf6e\":{\"name\":\"PRODUCT_ID\"},\"26e8e2a9-f837-46ea-bae6-23b6d645bea8\":{\"name\":\"STORE_ID\"},\"6a15fe7e-3905-4b27-8fa6-19e1b8d437fe\":{\"name\":\"QUANTITY\"},\"81cb19c1-c11c-4a29-88c3-c240a2fbfe07\":{\"name\":\"PRICE\"},\"4f9f9ff9-7647-4552-a888-696ea39e4f53\":{\"name\":\"REVENUE\"},\"aab532ea-7d63-4b03-9ccf-a66ef6e539ec\":{\"name\":\"CURRENCY_CODE\"}},\"successorNode\":\"35284417-b0ad-4091-8155-8f19473716af\"},\"81ef7f8d-a5b3-422c-9a63-bdfd51cc6a13\":{\"classDefinition\":\"sap.cdw.querybuilder.DimensionNode\",\"name\":\"PRODUCT_DIM\",\"label\":\"PRODUCT_DIM\",\"type\":\"Local Table (Dimension)\",\"isDeltaOutboundOn\":false,\"isDeletionVector\":false,\"isPinToMemoryEnabled\":false,\"dataCategory\":\"DIMENSION\",\"isAllowConsumption\":false,\"modificationDate\":1782936128411,\"deploymentDate\":1782936159938,\"#objectStatus\":\"1\",\"elements\":{\"a586d58b-5c3f-4bfa-8701-778e9a6bbeb0\":{\"name\":\"PRODUCT_ID\"},\"67703bcd-f3c6-41c3-8826-bda9b0e10002\":{\"name\":\"PRODUCT_NAME\"},\"92962c31-6da6-4b54-8e4e-a32537113f3a\":{\"name\":\"SUB_CATEGORY\"},\"2df55ed6-0015-400c-9ece-f352b0efe3c8\":{\"name\":\"CATEGORY\"}},\"hierarchies\":{\"e344db23-2f88-4a40-bfe2-4e9534bd38a9\":{\"name\":\"H_PRODUCT_STRUCTURE\"}}},\"35284417-b0ad-4091-8155-8f19473716af\":{\"classDefinition\":\"sap.cdw.querybuilder.CalculatedElements\",\"name\":\"CCs\",\"elements\":{\"05aa5757-04eb-497f-8742-755533cb9536\":{\"name\":\"TRANSACTION_ID\"},\"c415d9e0-c2f8-4772-baf3-2e31d3b03589\":{\"name\":\"DATE\"},\"fe4e3409-7784-40fa-b016-ae069fcb9167\":{\"name\":\"PRODUCT_ID\"},\"f356519f-b267-481a-83f2-99225ee9ed3c\":{\"name\":\"STORE_ID\"},\"53bd41d0-b3b4-47d1-ba2b-27426794c39f\":{\"name\":\"QUANTITY\"},\"ea8ef588-5ddf-43af-9813-d652ce44f7c6\":{\"name\":\"PRICE\"},\"575b73b4-b7bf-4b21-ad5b-b121afcf7c79\":{\"name\":\"REVENUE\"},\"8a0a06af-0b54-4fdb-9ce9-a6a6e4bb4bc9\":{\"name\":\"Calculated_1\"},\"66dd18d7-a8ed-4fb7-b7bc-c6e8d3ba2dad\":{\"name\":\"Calculated_2\"},\"cba81eaa-e9da-4902-8a80-08c518d5f801\":{\"name\":\"CURRENCY_CODE\"}},\"successorNode\":\"379a28b4-6956-420a-a762-c9d435cef46f\"},\"379a28b4-6956-420a-a762-c9d435cef46f\":{\"classDefinition\":\"sap.cdw.querybuilder.RenameElements\",\"_isProjectionNode\":false,\"name\":\"Projection 1\",\"elements\":{\"111f92fc-2c30-4a2a-b0d9-3a764d9b6b3c\":{\"name\":\"TRANSACTION_ID\"},\"26bea096-241f-4380-ac2d-9799e3992c34\":{\"name\":\"DATE\"},\"f9388f02-4eb1-4990-9b70-0deba286ac0d\":{\"name\":\"PRODUCT_ID\"},\"03366e1b-8e2a-47be-a256-f199b301ecdc\":{\"name\":\"STORE_ID\"},\"8bb09d64-9494-4b8b-ac64-c1725041c614\":{\"name\":\"QUANTITY\"},\"4211adaa-aaca-433a-9a04-af0e75abe221\":{\"name\":\"PRICE\"},\"1de48396-57a7-4d47-b248-dfaca1ee1b97\":{\"name\":\"REVENUE\"},\"1a5ddaa0-7708-426a-ab03-e2e19710d1a8\":{\"name\":\"Calculated_1\"},\"0d0dc279-5dbc-4bee-a896-6236b53994ef\":{\"name\":\"Calculated_2\"},\"60255640-b02a-4f65-bfe3-c5c3bb191742\":{\"name\":\"CURRENCY_CODE\"}},\"successorNode\":\"cb7def6d-b6ea-413c-9411-edd6c34f9bd5\"},\"cb7def6d-b6ea-413c-9411-edd6c34f9bd5\":{\"classDefinition\":\"sap.cdw.querybuilder.Filter\",\"condition\":\"QUANTITY>0 and PRICE>0 and REVENUE>=:IP_MIN_REVENUE\",\"name\":\"Filter 1\",\"elements\":{\"295edcbf-91dc-4109-be7a-842faf6fcdc3\":{\"name\":\"TRANSACTION_ID\"},\"e256c205-056b-4b14-ae32-ff58da3c7600\":{\"name\":\"DATE\"},\"ec0b77ce-999a-4dcb-966f-85a858bed0d5\":{\"name\":\"PRODUCT_ID\"},\"79c10a07-50b9-4be5-9a63-fa672afff071\":{\"name\":\"STORE_ID\"},\"8d11f1ed-56f3-4c71-b891-abb135ac8927\":{\"name\":\"QUANTITY\"},\"fef5aeae-afe1-4cef-b18f-00a687fca033\":{\"name\":\"PRICE\"},\"cab71143-88a4-4e3d-9dd3-e4dee63fcd59\":{\"name\":\"REVENUE\"},\"bfc212d2-08b9-4308-b3c3-394944a9d6e8\":{\"name\":\"Calculated_1\"},\"ddbcc65a-cc23-4cb1-94cf-88f331b2a3da\":{\"name\":\"Calculated_2\"},\"7fb334c4-f978-429a-8698-fef05dc4cac0\":{\"name\":\"CURRENCY_CODE\"}},\"successorNode\":\"91559401-9b84-451b-8644-d64cb5e394f0\"},\"b338277a-94e2-4a4b-a4e7-11d44669ac98\":{\"classDefinition\":\"sap.cdw.querybuilder.Entity\",\"name\":\"STORE_DIM\",\"label\":\"STORE_DIM\",\"type\":9,\"isDeltaOutboundOn\":false,\"isDeletionVector\":false,\"isPinToMemoryEnabled\":false,\"dataCategory\":\"DIMENSION\",\"isAllowConsumption\":false,\"isHiddenInUi\":false,\"modificationDate\":1782936285802,\"deploymentDate\":1782936305981,\"#objectStatus\":\"1\",\"hierarchies\":{\"e98b897e-3d33-4338-973c-66389c804727\":{\"name\":\"H_STORE_GEOGRAPHY\"}},\"elements\":{\"0cc209b9-a62b-460f-af2d-e386e7b62305\":{\"name\":\"STORE_ID\"},\"6865015a-f323-4be3-a56b-bbd827e897c4\":{\"name\":\"STORE_NAME\"},\"a47c9157-1859-4d61-a477-83c1dc8b3675\":{\"name\":\"CITY\"},\"597d4025-c6bd-4322-9e4b-e18cd3f1c528\":{\"name\":\"REGION\"},\"a46c0616-545b-4319-9209-e154defc2d38\":{\"name\":\"MANAGER_EMAIL\"}},\"successorNode\":\"91559401-9b84-451b-8644-d64cb5e394f0\"},\"91559401-9b84-451b-8644-d64cb5e394f0\":{\"classDefinition\":\"sap.cdw.querybuilder.Join\",\"type\":\"left\",\"leftCardinality\":\"*\",\"rightCardinality\":\"1\",\"name\":\"Left_Join_to_STORE_DIM\",\"mappings\":{\"8a5765d8-7139-4cef-8435-71ab0c3bbcf6\":{}},\"leftInput\":\"cb7def6d-b6ea-413c-9411-edd6c34f9bd5\",\"rightInput\":\"b338277a-94e2-4a4b-a4e7-11d44669ac98\",\"elements\":{\"c8389738-8681-4999-b27d-e8975578ba71\":{\"name\":\"TRANSACTION_ID\"},\"de9a87c7-42bc-44c3-a8b1-1b704ce7d530\":{\"name\":\"DATE\"},\"150c1ba2-44dd-4208-8903-38d77ad9a342\":{\"name\":\"PRODUCT_ID\"},\"a6a707ab-851e-43d1-a1ad-e8aee04fb88c\":{\"name\":\"STORE_ID\"},\"79a07744-0cbd-474a-8f39-8033de53c486\":{\"name\":\"QUANTITY\"},\"3627e0ca-e2cf-4e30-8e62-f74465748378\":{\"name\":\"PRICE\"},\"d93dd12a-4e5c-4770-a65d-60dddaad8b61\":{\"name\":\"REVENUE\"},\"ce1eba68-e682-4c6c-80bd-a61d17460562\":{\"name\":\"Calculated_1\"},\"69e37b27-28bd-45af-b843-4c5c363767b4\":{\"name\":\"Calculated_2\"},\"1b52931d-6504-4aaf-8d5d-33e87ead6bc0\":{\"name\":\"CURRENCY_CODE\"},\"9739f211-98e0-48e4-af81-2aefdf7ed12c\":{\"name\":\"STORE_ID\"},\"f29d9287-55c4-4424-9cba-b394818257b1\":{\"name\":\"STORE_NAME\"},\"5e82778f-752c-43fc-a97f-d687acc7b7a1\":{\"name\":\"CITY\"},\"61995cda-e230-41bb-935d-40bc014ef58e\":{\"name\":\"REGION\"},\"e459d933-4f4b-4b36-ab5c-289fa819fd58\":{\"name\":\"MANAGER_EMAIL\"}},\"successorNode\":\"bf08d902-30d0-4ce9-a747-c1522fcca279\"},\"bf08d902-30d0-4ce9-a747-c1522fcca279\":{\"classDefinition\":\"sap.cdw.querybuilder.RenameElements\",\"_isProjectionNode\":false,\"name\":\"Projection 2\",\"elements\":{\"b50f5ec2-cd73-4d04-b5c3-f96eb2d8ed4a\":{\"name\":\"TRANSACTION_ID\"},\"8d3cc846-e09c-4e16-9753-7bd0655a7ec2\":{\"name\":\"DATE\"},\"5c3a86f8-6a84-4984-bfd1-9601e4a52e68\":{\"name\":\"PRODUCT_ID\"},\"3d613364-ce15-4030-838b-baa25fd7088e\":{\"name\":\"STORE_ID\"},\"c5a5d174-9a16-4a36-b059-4071ef9cd8eb\":{\"name\":\"QUANTITY\"},\"2d0aca42-0ba7-4874-b670-62a717b2453d\":{\"name\":\"PRICE\"},\"fa9533fc-acbe-4e28-98b3-56fc71f2f48c\":{\"name\":\"REVENUE\"},\"122b7716-8e6c-4287-b131-d1b2c1c6be16\":{\"name\":\"Calculated_1\"},\"0504b0a7-5807-4966-b0fc-d891f2751621\":{\"name\":\"Calculated_2\"},\"3cb372a4-75e0-4561-9f99-ef7c60566744\":{\"name\":\"CURRENCY_CODE\"},\"33300e57-752e-478f-b6b6-fd716e06c12d\":{\"name\":\"STORE_ID\"},\"0c4ab00b-b8cf-4210-9ccb-4684929dcbbc\":{\"name\":\"STORE_NAME\"},\"f1efb7ae-34bc-45e3-9541-30aee9483353\":{\"name\":\"CITY\"},\"8ee3fe19-ce30-48a8-858f-3c7e6cd6281c\":{\"name\":\"REGION\"},\"7d6b2c8f-c139-43c8-ad87-a343237e6a95\":{\"name\":\"MANAGER_EMAIL\"}},\"successorNode\":\"639e5a57-c30b-4f4a-82d8-c83c04697429\"},\"3f7a1df7-69f2-44e5-bb5b-d7ad0dd7e1f3\":{\"classDefinition\":\"sap.cdw.commonmodel.DataAccessControl\",\"sourceEntityName\":\"DAC_MAPPING\",\"principalElementName\":\"USER_EMAIL\",\"name\":\"DAC_REGIONAL_SECURITY\",\"label\":\"Regional Sales Security Policy\",\"businessDefinitionContact\":\"\",\"isDeltaOutboundOn\":false,\"isDeletionVector\":false,\"isPinToMemoryEnabled\":false,\"modificationDate\":0,\"deploymentDate\":0,\"#objectStatus\":0,\"elements\":{\"38e2a7a0-32ce-400c-b44b-c3c5c2b68512\":{\"name\":\"REGION\"}}},\"db1cea97-80ba-44af-8834-d741ac14de94\":{\"classDefinition\":\"sap.cdw.querybuilder.Association\",\"name\":\"_PRODUCT_D\",\"label\":\"CV_SALES to PRODUCT_DIM\",\"source\":\"639e5a57-c30b-4f4a-82d8-c83c04697429\",\"target\":\"81ef7f8d-a5b3-422c-9a63-bdfd51cc6a13\",\"mappings\":{\"a0760d23-2a58-4410-b269-4a67ddb3a961\":{}}},\"5a2bb843-ca67-4018-bb84-b6df5cef71ec\":{\"classDefinition\":\"sap.cdw.querybuilder.ui.Diagram\",\"symbols\":{\"4d6c356a-d952-4ecd-b175-de07b557a779\":{},\"64287f22-ac70-48dc-8223-e91e79db5450\":{\"name\":\"Entity Symbol 1\"},\"99c30680-4904-4d04-8022-b9fa9570faca\":{},\"bca45fb7-5306-4cd8-83e8-8a8c945aeb28\":{},\"fe2dae9b-db34-402b-ae36-8f2893532739\":{},\"3810e39e-d76f-4353-87a3-c476e78fc8db\":{},\"4dc352ff-5179-475d-969c-5d53bf6e9122\":{},\"998a2021-6dc3-4172-920f-1c579b373bc7\":{},\"1f9015f1-5a6e-4d54-affa-50d15dd408fe\":{},\"0a586ffb-5507-4d2d-98dc-a2369d84e4f5\":{},\"5f603070-eb2b-41f7-a41a-ae083888d799\":{},\"25511b73-8cdd-467d-9b3d-8a8a8472286d\":{},\"c4760fc2-44f9-44ac-8e68-9cb14aa6b00a\":{},\"f44bb76d-2aca-43e4-83ba-969884b19d40\":{},\"c51ae036-3def-462d-acdc-af6d57e83709\":{}}},\"3b213459-d831-4fdc-9234-a60e9f80eb02\":{\"classDefinition\":\"sap.cdw.querybuilder.Element\",\"name\":\"TRANSACTION_ID\",\"label\":\"Transaction ID\",\"newName\":\"TRANSACTION_ID\",\"indexOrder\":0,\"isCalculated\":true,\"isKey\":true,\"length\":5000,\"precision\":0,\"scale\":0,\"isMeasureBeforeAI\":false,\"isMeasureAI\":false,\"isKeyBeforeAI\":false,\"isKeyAI\":false,\"isNotNull\":true},\"54589720-ac52-4d63-9bb9-de2408469d2a\":{\"classDefinition\":\"sap.cdw.querybuilder.Element\",\"name\":\"DATE\",\"label\":\"Posting Date\",\"newName\":\"DATE\",\"indexOrder\":1,\"isCalculated\":true,\"dataType\":\"cds.Date\",\"length\":0,\"precision\":0,\"scale\":0,\"isMeasureBeforeAI\":false,\"isMeasureAI\":false,\"isKeyBeforeAI\":false,\"isKeyAI\":false},\"c528ea66-a254-4f57-8898-99bdc2e29511\":{\"classDefinition\":\"sap.cdw.querybuilder.Element\",\"name\":\"PRODUCT_ID\",\"label\":\"Product ID\",\"newName\":\"PRODUCT_ID\",\"indexOrder\":2,\"isCalculated\":true,\"length\":5000,\"precision\":0,\"scale\":0,\"isMeasureBeforeAI\":false,\"isMeasureAI\":false,\"isKeyBeforeAI\":false,\"isKeyAI\":false,\"foreignKey\":\"_PRODUCT_D\"},\"a9d514cb-a2f3-4ed6-adf1-25256518f1e1\":{\"classDefinition\":\"sap.cdw.querybuilder.Element\",\"name\":\"QUANTITY\",\"label\":\"Sold Quantity\",\"newName\":\"QUANTITY\",\"indexOrder\":4,\"isCalculated\":true,\"defaultAggregation\":\"SUM\",\"dataType\":\"cds.Integer64\",\"length\":0,\"precision\":0,\"scale\":0,\"isMeasureBeforeAI\":false,\"isMeasureAI\":false,\"isKeyBeforeAI\":false,\"isKeyAI\":false,\"isMeasure\":true},\"b5603e3b-18b8-42b7-b948-79f801a6b859\":{\"classDefinition\":\"sap.cdw.querybuilder.Element\",\"name\":\"PRICE\",\"label\":\"Product Price\",\"newName\":\"PRICE\",\"indexOrder\":5,\"isCalculated\":true,\"defaultAggregation\":\"SUM\",\"dataType\":\"cds.Decimal\",\"length\":0,\"precision\":10,\"scale\":2,\"isMeasureBeforeAI\":false,\"isMeasureAI\":false,\"isKeyBeforeAI\":false,\"isKeyAI\":false,\"isMeasure\":true,\"semanticType\":\"@Semantics.amount.currencyCode\",\"unitTypeElement\":\"96a4da47-aecd-419f-ae5d-ba341eda751b\"},\"d8b21f9a-b7ce-4244-abb2-7b55950f1840\":{\"classDefinition\":\"sap.cdw.querybuilder.Element\",\"name\":\"REVENUE\",\"label\":\"Revenue\",\"newName\":\"REVENUE\",\"indexOrder\":6,\"isCalculated\":true,\"defaultAggregation\":\"SUM\",\"dataType\":\"cds.Decimal\",\"length\":0,\"precision\":10,\"scale\":2,\"isMeasureBeforeAI\":false,\"isMeasureAI\":false,\"isKeyBeforeAI\":false,\"isKeyAI\":false,\"isMeasure\":true,\"semanticType\":\"@Semantics.amount.currencyCode\",\"unitTypeElement\":\"96a4da47-aecd-419f-ae5d-ba341eda751b\"},\"96f8e1d7-3a16-4333-847c-1c6522d63add\":{\"classDefinition\":\"sap.cdw.querybuilder.Element\",\"name\":\"Calculated_1\",\"label\":\"Estimated Profit Margin\",\"newName\":\"PROFIT_MARGIN_EST\",\"indexOrder\":7,\"expression\":\"\",\"isCalculated\":true,\"defaultAggregation\":\"SUM\",\"dataType\":\"cds.Double\",\"length\":0,\"precision\":0,\"scale\":0,\"precisionsTable\":\"SAP.CURRENCY.VIEW.TCURX\",\"configurationTable\":\"SAP.CURRENCY.VIEW.TCURV\",\"prefactorsTable\":\"SAP.CURRENCY.VIEW.TCURF\",\"ratesTable\":\"SAP.CURRENCY.VIEW.TCURR\",\"notationsTable\":\"SAP.CURRENCY.VIEW.TCURN\",\"conversionCodesTable\":\"SAP.CURRENCY.VIEW.TCURC\",\"isMeasureBeforeAI\":false,\"isMeasureAI\":false,\"isKeyBeforeAI\":false,\"isKeyAI\":false,\"isMeasure\":true,\"semanticType\":\"@Semantics.amount.currencyCode\",\"unitTypeElement\":\"96a4da47-aecd-419f-ae5d-ba341eda751b\"},\"2c21f28d-6594-4482-8192-6ae5928e4d60\":{\"classDefinition\":\"sap.cdw.querybuilder.Element\",\"name\":\"Calculated_2\",\"label\":\"Tax Amount (20%)\",\"newName\":\"TAX_AMOUNT\",\"indexOrder\":8,\"expression\":\"\",\"isCalculated\":true,\"defaultAggregation\":\"SUM\",\"dataType\":\"cds.Double\",\"length\":0,\"precision\":0,\"scale\":0,\"precisionsTable\":\"SAP.CURRENCY.VIEW.TCURX\",\"configurationTable\":\"SAP.CURRENCY.VIEW.TCURV\",\"prefactorsTable\":\"SAP.CURRENCY.VIEW.TCURF\",\"ratesTable\":\"SAP.CURRENCY.VIEW.TCURR\",\"notationsTable\":\"SAP.CURRENCY.VIEW.TCURN\",\"conversionCodesTable\":\"SAP.CURRENCY.VIEW.TCURC\",\"isMeasureBeforeAI\":false,\"isMeasureAI\":false,\"isKeyBeforeAI\":false,\"isKeyAI\":false,\"isMeasure\":true,\"semanticType\":\"@Semantics.amount.currencyCode\",\"unitTypeElement\":\"96a4da47-aecd-419f-ae5d-ba341eda751b\"},\"96a4da47-aecd-419f-ae5d-ba341eda751b\":{\"classDefinition\":\"sap.cdw.querybuilder.Element\",\"name\":\"CURRENCY_CODE\",\"label\":\"Currency Code\",\"newName\":\"CURRENCY_CODE\",\"indexOrder\":9,\"expression\":\"CURRENCY_CODE\",\"isCalculated\":true,\"length\":100,\"precision\":0,\"scale\":0,\"isMeasureBeforeAI\":false,\"isMeasureAI\":false,\"isKeyBeforeAI\":false,\"isKeyAI\":false,\"semanticType\":\"@Semantics.currencyCode\"},\"65a9ff14-2487-4cb2-9852-83784310a8a0\":{\"classDefinition\":\"sap.cdw.querybuilder.Element\",\"name\":\"STORE_NAME\",\"label\":\"Store Name\",\"newName\":\"STORE_NAME\",\"indexOrder\":14,\"length\":5000,\"precision\":0,\"scale\":0,\"isMeasureBeforeAI\":false,\"isMeasureAI\":false,\"isKeyBeforeAI\":false,\"isKeyAI\":false,\"isDimension\":true},\"258c421b-0089-4f3c-b7d2-1b88e508eeac\":{\"classDefinition\":\"sap.cdw.querybuilder.Element\",\"name\":\"CITY\",\"label\":\"City\",\"newName\":\"CITY\",\"indexOrder\":12,\"length\":5000,\"precision\":0,\"scale\":0,\"isMeasureBeforeAI\":false,\"isMeasureAI\":false,\"isKeyBeforeAI\":false,\"isKeyAI\":false,\"isDimension\":true},\"487e66e5-ca7a-49f4-8d68-b50c3b0df361\":{\"classDefinition\":\"sap.cdw.querybuilder.Element\",\"name\":\"REGION\",\"label\":\"Region\",\"newName\":\"REGION\",\"indexOrder\":11,\"length\":5000,\"precision\":0,\"scale\":0,\"isMeasureBeforeAI\":false,\"isMeasureAI\":false,\"isKeyBeforeAI\":false,\"isKeyAI\":false,\"isDimension\":true,\"foreignKey\":\"DAC_REGIONAL_SECURITY\"},\"bb613fd2-ee00-4b8e-8276-7362b70d0b14\":{\"classDefinition\":\"sap.cdw.querybuilder.Element\",\"name\":\"MANAGER_EMAIL\",\"label\":\"Manager Email\",\"newName\":\"MANAGER_EMAIL\",\"indexOrder\":15,\"length\":5000,\"precision\":0,\"scale\":0,\"isMeasureBeforeAI\":false,\"isMeasureAI\":false,\"isKeyBeforeAI\":false,\"isKeyAI\":false,\"isDimension\":true},\"aa6e3e26-17de-43b0-be5b-f7ba380279c7\":{\"classDefinition\":\"sap.cdw.querybuilder.Element\",\"name\":\"STORE_ID\",\"label\":\"Store ID\",\"newName\":\"STORE_ID\",\"indexOrder\":13,\"expression\":\"STORE_ID\",\"isCalculated\":true,\"length\":5000,\"precision\":0,\"scale\":0,\"isMeasureBeforeAI\":false,\"isMeasureAI\":false,\"isKeyBeforeAI\":false,\"isKeyAI\":false},\"086d0301-e21f-4110-88cc-298532ca23df\":{\"classDefinition\":\"sap.cdw.querybuilder.ViewParameter\",\"name\":\"IP_MIN_REVENUE\",\"defaultValue\":\"0.00\",\"value\":\"0.00\",\"dataType\":\"cds.Decimal\",\"length\":0,\"precision\":10,\"scale\":2,\"label\":\"Minimum Revenue Threshold\",\"valueHelpDefinition\":\"8ee26df7-4c06-4e39-a06f-bd8703d9929b\"},\"57a4cb95-331c-452f-bb10-c0a9c56d690f\":{\"classDefinition\":\"sap.cdw.querybuilder.Element\",\"name\":\"TRANSACTION_ID\",\"label\":\"TRANSACTION_ID\",\"newName\":\"TRANSACTION_ID\",\"indexOrder\":0,\"isKey\":true,\"length\":5000,\"precision\":0,\"scale\":0,\"isMeasureBeforeAI\":false,\"isMeasureAI\":false,\"isKeyBeforeAI\":false,\"isKeyAI\":false,\"isNotNull\":true,\"successorElement\":\"05aa5757-04eb-497f-8742-755533cb9536\"},\"86ec6e5a-0e96-44fd-9d3e-20c2e44b4e92\":{\"classDefinition\":\"sap.cdw.querybuilder.Element\",\"name\":\"DATE\",\"label\":\"DATE\",\"newName\":\"DATE\",\"indexOrder\":1,\"dataType\":\"cds.Date\",\"length\":0,\"precision\":0,\"scale\":0,\"isMeasureBeforeAI\":false,\"isMeasureAI\":false,\"isKeyBeforeAI\":false,\"isKeyAI\":false,\"successorElement\":\"c415d9e0-c2f8-4772-baf3-2e31d3b03589\"},\"6b036a1a-62f7-4db6-b7f3-af47bf1fbf6e\":{\"classDefinition\":\"sap.cdw.querybuilder.Element\",\"name\":\"PRODUCT_ID\",\"label\":\"PRODUCT_ID\",\"newName\":\"PRODUCT_ID\",\"indexOrder\":2,\"length\":5000,\"precision\":0,\"scale\":0,\"isMeasureBeforeAI\":false,\"isMeasureAI\":false,\"isKeyBeforeAI\":false,\"isKeyAI\":false,\"successorElement\":\"fe4e3409-7784-40fa-b016-ae069fcb9167\"},\"26e8e2a9-f837-46ea-bae6-23b6d645bea8\":{\"classDefinition\":\"sap.cdw.querybuilder.Element\",\"name\":\"STORE_ID\",\"label\":\"STORE_ID\",\"newName\":\"STORE_ID\",\"indexOrder\":3,\"length\":5000,\"precision\":0,\"scale\":0,\"isMeasureBeforeAI\":false,\"isMeasureAI\":false,\"isKeyBeforeAI\":false,\"isKeyAI\":false,\"successorElement\":\"f356519f-b267-481a-83f2-99225ee9ed3c\"},\"6a15fe7e-3905-4b27-8fa6-19e1b8d437fe\":{\"classDefinition\":\"sap.cdw.querybuilder.Element\",\"name\":\"QUANTITY\",\"label\":\"QUANTITY\",\"newName\":\"QUANTITY\",\"indexOrder\":4,\"dataType\":\"cds.Integer64\",\"length\":0,\"precision\":0,\"scale\":0,\"isMeasureBeforeAI\":false,\"isMeasureAI\":false,\"isKeyBeforeAI\":false,\"isKeyAI\":false,\"successorElement\":\"53bd41d0-b3b4-47d1-ba2b-27426794c39f\"},\"81cb19c1-c11c-4a29-88c3-c240a2fbfe07\":{\"classDefinition\":\"sap.cdw.querybuilder.Element\",\"name\":\"PRICE\",\"label\":\"PRICE\",\"newName\":\"PRICE\",\"indexOrder\":5,\"dataType\":\"cds.Decimal\",\"length\":0,\"precision\":10,\"scale\":2,\"isMeasureBeforeAI\":false,\"isMeasureAI\":false,\"isKeyBeforeAI\":false,\"isKeyAI\":false,\"successorElement\":\"ea8ef588-5ddf-43af-9813-d652ce44f7c6\"},\"4f9f9ff9-7647-4552-a888-696ea39e4f53\":{\"classDefinition\":\"sap.cdw.querybuilder.Element\",\"name\":\"REVENUE\",\"label\":\"REVENUE\",\"newName\":\"REVENUE\",\"indexOrder\":6,\"dataType\":\"cds.Decimal\",\"length\":0,\"precision\":10,\"scale\":2,\"isMeasureBeforeAI\":false,\"isMeasureAI\":false,\"isKeyBeforeAI\":false,\"isKeyAI\":false,\"successorElement\":\"575b73b4-b7bf-4b21-ad5b-b121afcf7c79\"},\"aab532ea-7d63-4b03-9ccf-a66ef6e539ec\":{\"classDefinition\":\"sap.cdw.querybuilder.Element\",\"name\":\"CURRENCY_CODE\",\"label\":\"Currency Code\",\"newName\":\"CURRENCY_CODE\",\"indexOrder\":7,\"length\":100,\"precision\":0,\"scale\":0,\"isMeasureBeforeAI\":false,\"isMeasureAI\":false,\"isKeyBeforeAI\":false,\"isKeyAI\":false,\"semanticType\":\"@Semantics.currencyCode\",\"default\":\"USD\",\"successorElement\":\"cba81eaa-e9da-4902-8a80-08c518d5f801\"},\"a586d58b-5c3f-4bfa-8701-778e9a6bbeb0\":{\"classDefinition\":\"sap.cdw.querybuilder.Element\",\"name\":\"PRODUCT_ID\",\"label\":\"PRODUCT_ID\",\"newName\":\"PRODUCT_ID\",\"indexOrder\":0,\"isKey\":true,\"length\":5000,\"precision\":0,\"scale\":0,\"isMeasureBeforeAI\":false,\"isMeasureAI\":false,\"isKeyBeforeAI\":false,\"isKeyAI\":false,\"isDimension\":true,\"isNotNull\":true},\"67703bcd-f3c6-41c3-8826-bda9b0e10002\":{\"classDefinition\":\"sap.cdw.querybuilder.Element\",\"name\":\"PRODUCT_NAME\",\"label\":\"PRODUCT_NAME\",\"newName\":\"PRODUCT_NAME\",\"indexOrder\":1,\"length\":5000,\"precision\":0,\"scale\":0,\"isMeasureBeforeAI\":false,\"isMeasureAI\":false,\"isKeyBeforeAI\":false,\"isKeyAI\":false,\"isDimension\":true},\"92962c31-6da6-4b54-8e4e-a32537113f3a\":{\"classDefinition\":\"sap.cdw.querybuilder.Element\",\"name\":\"SUB_CATEGORY\",\"label\":\"SUB_CATEGORY\",\"newName\":\"SUB_CATEGORY\",\"indexOrder\":2,\"length\":5000,\"precision\":0,\"scale\":0,\"isMeasureBeforeAI\":false,\"isMeasureAI\":false,\"isKeyBeforeAI\":false,\"isKeyAI\":false,\"isDimension\":true},\"2df55ed6-0015-400c-9ece-f352b0efe3c8\":{\"classDefinition\":\"sap.cdw.querybuilder.Element\",\"name\":\"CATEGORY\",\"label\":\"CATEGORY\",\"newName\":\"CATEGORY\",\"indexOrder\":3,\"length\":5000,\"precision\":0,\"scale\":0,\"isMeasureBeforeAI\":false,\"isMeasureAI\":false,\"isKeyBeforeAI\":false,\"isKeyAI\":false,\"isDimension\":true},\"05aa5757-04eb-497f-8742-755533cb9536\":{\"classDefinition\":\"sap.cdw.querybuilder.Element\",\"name\":\"TRANSACTION_ID\",\"label\":\"TRANSACTION_ID\",\"newName\":\"TRANSACTION_ID\",\"indexOrder\":0,\"expression\":\"TRANSACTION_ID\",\"isCalculated\":true,\"isKey\":true,\"length\":5000,\"precision\":0,\"scale\":0,\"isMeasureBeforeAI\":false,\"isMeasureAI\":false,\"isKeyBeforeAI\":false,\"isKeyAI\":false,\"isNotNull\":true,\"successorElement\":\"111f92fc-2c30-4a2a-b0d9-3a764d9b6b3c\"},\"c415d9e0-c2f8-4772-baf3-2e31d3b03589\":{\"classDefinition\":\"sap.cdw.querybuilder.Element\",\"name\":\"DATE\",\"label\":\"DATE\",\"newName\":\"DATE\",\"indexOrder\":1,\"expression\":\"DATE\",\"isCalculated\":true,\"dataType\":\"cds.Date\",\"length\":0,\"precision\":0,\"scale\":0,\"isMeasureBeforeAI\":false,\"isMeasureAI\":false,\"isKeyBeforeAI\":false,\"isKeyAI\":false,\"successorElement\":\"26bea096-241f-4380-ac2d-9799e3992c34\"},\"fe4e3409-7784-40fa-b016-ae069fcb9167\":{\"classDefinition\":\"sap.cdw.querybuilder.Element\",\"name\":\"PRODUCT_ID\",\"label\":\"PRODUCT_ID\",\"newName\":\"PRODUCT_ID\",\"indexOrder\":2,\"expression\":\"PRODUCT_ID\",\"isCalculated\":true,\"length\":5000,\"precision\":0,\"scale\":0,\"isMeasureBeforeAI\":false,\"isMeasureAI\":false,\"isKeyBeforeAI\":false,\"isKeyAI\":false,\"successorElement\":\"f9388f02-4eb1-4990-9b70-0deba286ac0d\"},\"f356519f-b267-481a-83f2-99225ee9ed3c\":{\"classDefinition\":\"sap.cdw.querybuilder.Element\",\"name\":\"STORE_ID\",\"label\":\"STORE_ID\",\"newName\":\"STORE_ID\",\"indexOrder\":3,\"expression\":\"STORE_ID\",\"isCalculated\":true,\"length\":5000,\"precision\":0,\"scale\":0,\"isMeasureBeforeAI\":false,\"isMeasureAI\":false,\"isKeyBeforeAI\":false,\"isKeyAI\":false,\"successorElement\":\"03366e1b-8e2a-47be-a256-f199b301ecdc\"},\"53bd41d0-b3b4-47d1-ba2b-27426794c39f\":{\"classDefinition\":\"sap.cdw.querybuilder.Element\",\"name\":\"QUANTITY\",\"label\":\"QUANTITY\",\"newName\":\"QUANTITY\",\"indexOrder\":4,\"expression\":\"QUANTITY\",\"isCalculated\":true,\"dataType\":\"cds.Integer64\",\"length\":0,\"precision\":0,\"scale\":0,\"isMeasureBeforeAI\":false,\"isMeasureAI\":false,\"isKeyBeforeAI\":false,\"isKeyAI\":false,\"successorElement\":\"8bb09d64-9494-4b8b-ac64-c1725041c614\"},\"ea8ef588-5ddf-43af-9813-d652ce44f7c6\":{\"classDefinition\":\"sap.cdw.querybuilder.Element\",\"name\":\"PRICE\",\"label\":\"PRICE\",\"newName\":\"PRICE\",\"indexOrder\":5,\"expression\":\"PRICE\",\"isCalculated\":true,\"dataType\":\"cds.Decimal\",\"length\":0,\"precision\":10,\"scale\":2,\"isMeasureBeforeAI\":false,\"isMeasureAI\":false,\"isKeyBeforeAI\":false,\"isKeyAI\":false,\"successorElement\":\"4211adaa-aaca-433a-9a04-af0e75abe221\"},\"575b73b4-b7bf-4b21-ad5b-b121afcf7c79\":{\"classDefinition\":\"sap.cdw.querybuilder.Element\",\"name\":\"REVENUE\",\"label\":\"REVENUE\",\"newName\":\"REVENUE\",\"indexOrder\":6,\"expression\":\"REVENUE\",\"isCalculated\":true,\"dataType\":\"cds.Decimal\",\"length\":0,\"precision\":10,\"scale\":2,\"isMeasureBeforeAI\":false,\"isMeasureAI\":false,\"isKeyBeforeAI\":false,\"isKeyAI\":false,\"successorElement\":\"1de48396-57a7-4d47-b248-dfaca1ee1b97\"},\"8a0a06af-0b54-4fdb-9ce9-a6a6e4bb4bc9\":{\"classDefinition\":\"sap.cdw.querybuilder.Element\",\"name\":\"Calculated_1\",\"label\":\"Estimated Profit Margin\",\"newName\":\"PROFIT_MARGIN_EST\",\"indexOrder\":8,\"expression\":\"REVENUE-(QUANTITY*(PRICE*0.6))\",\"isCalculated\":true,\"dataType\":\"cds.Double\",\"length\":0,\"precision\":38,\"scale\":19,\"precisionsTable\":\"SAP.CURRENCY.VIEW.TCURX\",\"configurationTable\":\"SAP.CURRENCY.VIEW.TCURV\",\"prefactorsTable\":\"SAP.CURRENCY.VIEW.TCURF\",\"ratesTable\":\"SAP.CURRENCY.VIEW.TCURR\",\"notationsTable\":\"SAP.CURRENCY.VIEW.TCURN\",\"conversionCodesTable\":\"SAP.CURRENCY.VIEW.TCURC\",\"isMeasureBeforeAI\":false,\"isMeasureAI\":false,\"isKeyBeforeAI\":false,\"isKeyAI\":false,\"successorElement\":\"1a5ddaa0-7708-426a-ab03-e2e19710d1a8\"},\"66dd18d7-a8ed-4fb7-b7bc-c6e8d3ba2dad\":{\"classDefinition\":\"sap.cdw.querybuilder.Element\",\"name\":\"Calculated_2\",\"label\":\"Tax Amount (20%)\",\"newName\":\"TAX_AMOUNT\",\"indexOrder\":7,\"expression\":\"REVENUE*0.20\",\"isCalculated\":true,\"dataType\":\"cds.Double\",\"length\":0,\"precision\":10,\"scale\":2,\"precisionsTable\":\"SAP.CURRENCY.VIEW.TCURX\",\"configurationTable\":\"SAP.CURRENCY.VIEW.TCURV\",\"prefactorsTable\":\"SAP.CURRENCY.VIEW.TCURF\",\"ratesTable\":\"SAP.CURRENCY.VIEW.TCURR\",\"notationsTable\":\"SAP.CURRENCY.VIEW.TCURN\",\"conversionCodesTable\":\"SAP.CURRENCY.VIEW.TCURC\",\"isMeasureBeforeAI\":false,\"isMeasureAI\":false,\"isKeyBeforeAI\":false,\"isKeyAI\":false,\"successorElement\":\"0d0dc279-5dbc-4bee-a896-6236b53994ef\"},\"cba81eaa-e9da-4902-8a80-08c518d5f801\":{\"classDefinition\":\"sap.cdw.querybuilder.Element\",\"name\":\"CURRENCY_CODE\",\"label\":\"Currency Code\",\"newName\":\"CURRENCY_CODE\",\"indexOrder\":9,\"expression\":\"CURRENCY_CODE\",\"isCalculated\":true,\"length\":100,\"precision\":0,\"scale\":0,\"isMeasureBeforeAI\":false,\"isMeasureAI\":false,\"isKeyBeforeAI\":false,\"isKeyAI\":false,\"successorElement\":\"60255640-b02a-4f65-bfe3-c5c3bb191742\"},\"111f92fc-2c30-4a2a-b0d9-3a764d9b6b3c\":{\"classDefinition\":\"sap.cdw.querybuilder.Element\",\"name\":\"TRANSACTION_ID\",\"label\":\"Transaction ID\",\"newName\":\"TRANSACTION_ID\",\"indexOrder\":0,\"expression\":\"TRANSACTION_ID\",\"isCalculated\":true,\"isKey\":true,\"length\":5000,\"precision\":0,\"scale\":0,\"isMeasureBeforeAI\":false,\"isMeasureAI\":false,\"isKeyBeforeAI\":false,\"isKeyAI\":false,\"isNotNull\":true,\"successorElement\":\"295edcbf-91dc-4109-be7a-842faf6fcdc3\"},\"26bea096-241f-4380-ac2d-9799e3992c34\":{\"classDefinition\":\"sap.cdw.querybuilder.Element\",\"name\":\"DATE\",\"label\":\"Posting Date\",\"newName\":\"DATE\",\"indexOrder\":1,\"expression\":\"DATE\",\"isCalculated\":true,\"dataType\":\"cds.Date\",\"length\":0,\"precision\":0,\"scale\":0,\"isMeasureBeforeAI\":false,\"isMeasureAI\":false,\"isKeyBeforeAI\":false,\"isKeyAI\":false,\"successorElement\":\"e256c205-056b-4b14-ae32-ff58da3c7600\"},\"f9388f02-4eb1-4990-9b70-0deba286ac0d\":{\"classDefinition\":\"sap.cdw.querybuilder.Element\",\"name\":\"PRODUCT_ID\",\"label\":\"Product ID\",\"newName\":\"PRODUCT_ID\",\"indexOrder\":2,\"expression\":\"PRODUCT_ID\",\"isCalculated\":true,\"length\":5000,\"precision\":0,\"scale\":0,\"isMeasureBeforeAI\":false,\"isMeasureAI\":false,\"isKeyBeforeAI\":false,\"isKeyAI\":false,\"successorElement\":\"ec0b77ce-999a-4dcb-966f-85a858bed0d5\"},\"03366e1b-8e2a-47be-a256-f199b301ecdc\":{\"classDefinition\":\"sap.cdw.querybuilder.Element\",\"name\":\"STORE_ID\",\"label\":\"Store ID\",\"newName\":\"STORE_ID\",\"indexOrder\":3,\"expression\":\"STORE_ID\",\"isCalculated\":true,\"length\":5000,\"precision\":0,\"scale\":0,\"isMeasureBeforeAI\":false,\"isMeasureAI\":false,\"isKeyBeforeAI\":false,\"isKeyAI\":false,\"successorElement\":\"79c10a07-50b9-4be5-9a63-fa672afff071\"},\"8bb09d64-9494-4b8b-ac64-c1725041c614\":{\"classDefinition\":\"sap.cdw.querybuilder.Element\",\"name\":\"QUANTITY\",\"label\":\"Sold Quantity\",\"newName\":\"QUANTITY\",\"indexOrder\":4,\"expression\":\"QUANTITY\",\"isCalculated\":true,\"dataType\":\"cds.Integer64\",\"length\":0,\"precision\":0,\"scale\":0,\"isMeasureBeforeAI\":false,\"isMeasureAI\":false,\"isKeyBeforeAI\":false,\"isKeyAI\":false,\"successorElement\":\"8d11f1ed-56f3-4c71-b891-abb135ac8927\"},\"4211adaa-aaca-433a-9a04-af0e75abe221\":{\"classDefinition\":\"sap.cdw.querybuilder.Element\",\"name\":\"PRICE\",\"label\":\"Product Price\",\"newName\":\"PRICE\",\"indexOrder\":5,\"expression\":\"PRICE\",\"isCalculated\":true,\"dataType\":\"cds.Decimal\",\"length\":0,\"precision\":10,\"scale\":2,\"isMeasureBeforeAI\":false,\"isMeasureAI\":false,\"isKeyBeforeAI\":false,\"isKeyAI\":false,\"successorElement\":\"fef5aeae-afe1-4cef-b18f-00a687fca033\"},\"1de48396-57a7-4d47-b248-dfaca1ee1b97\":{\"classDefinition\":\"sap.cdw.querybuilder.Element\",\"name\":\"REVENUE\",\"label\":\"Revenue\",\"newName\":\"REVENUE\",\"indexOrder\":6,\"expression\":\"REVENUE\",\"isCalculated\":true,\"dataType\":\"cds.Decimal\",\"length\":0,\"precision\":10,\"scale\":2,\"isMeasureBeforeAI\":false,\"isMeasureAI\":false,\"isKeyBeforeAI\":false,\"isKeyAI\":false,\"successorElement\":\"cab71143-88a4-4e3d-9dd3-e4dee63fcd59\"},\"1a5ddaa0-7708-426a-ab03-e2e19710d1a8\":{\"classDefinition\":\"sap.cdw.querybuilder.Element\",\"name\":\"Calculated_1\",\"label\":\"Estimated Profit Margin\",\"newName\":\"PROFIT_MARGIN_EST\",\"indexOrder\":8,\"expression\":\"REVENUE-(QUANTITY*(PRICE*0,6))\",\"isCalculated\":true,\"dataType\":\"cds.Double\",\"length\":0,\"precision\":38,\"scale\":19,\"precisionsTable\":\"SAP.CURRENCY.VIEW.TCURX\",\"configurationTable\":\"SAP.CURRENCY.VIEW.TCURV\",\"prefactorsTable\":\"SAP.CURRENCY.VIEW.TCURF\",\"ratesTable\":\"SAP.CURRENCY.VIEW.TCURR\",\"notationsTable\":\"SAP.CURRENCY.VIEW.TCURN\",\"conversionCodesTable\":\"SAP.CURRENCY.VIEW.TCURC\",\"isMeasureBeforeAI\":false,\"isMeasureAI\":false,\"isKeyBeforeAI\":false,\"isKeyAI\":false,\"successorElement\":\"bfc212d2-08b9-4308-b3c3-394944a9d6e8\"},\"0d0dc279-5dbc-4bee-a896-6236b53994ef\":{\"classDefinition\":\"sap.cdw.querybuilder.Element\",\"name\":\"Calculated_2\",\"label\":\"Tax Amount (20%)\",\"newName\":\"TAX_AMOUNT\",\"indexOrder\":7,\"expression\":\"REVENUE*0.20\",\"isCalculated\":true,\"dataType\":\"cds.Double\",\"length\":0,\"precision\":10,\"scale\":2,\"precisionsTable\":\"SAP.CURRENCY.VIEW.TCURX\",\"configurationTable\":\"SAP.CURRENCY.VIEW.TCURV\",\"prefactorsTable\":\"SAP.CURRENCY.VIEW.TCURF\",\"ratesTable\":\"SAP.CURRENCY.VIEW.TCURR\",\"notationsTable\":\"SAP.CURRENCY.VIEW.TCURN\",\"conversionCodesTable\":\"SAP.CURRENCY.VIEW.TCURC\",\"isMeasureBeforeAI\":false,\"isMeasureAI\":false,\"isKeyBeforeAI\":false,\"isKeyAI\":false,\"successorElement\":\"ddbcc65a-cc23-4cb1-94cf-88f331b2a3da\"},\"60255640-b02a-4f65-bfe3-c5c3bb191742\":{\"classDefinition\":\"sap.cdw.querybuilder.Element\",\"name\":\"CURRENCY_CODE\",\"label\":\"Currency Code\",\"newName\":\"CURRENCY_CODE\",\"indexOrder\":9,\"expression\":\"CURRENCY_CODE\",\"isCalculated\":true,\"length\":100,\"precision\":0,\"scale\":0,\"isMeasureBeforeAI\":false,\"isMeasureAI\":false,\"isKeyBeforeAI\":false,\"isKeyAI\":false,\"successorElement\":\"7fb334c4-f978-429a-8698-fef05dc4cac0\"},\"295edcbf-91dc-4109-be7a-842faf6fcdc3\":{\"classDefinition\":\"sap.cdw.querybuilder.Element\",\"name\":\"TRANSACTION_ID\",\"label\":\"Transaction ID\",\"newName\":\"TRANSACTION_ID\",\"indexOrder\":0,\"expression\":\"TRANSACTION_ID\",\"isCalculated\":true,\"isKey\":true,\"length\":5000,\"precision\":0,\"scale\":0,\"isMeasureBeforeAI\":false,\"isMeasureAI\":false,\"isKeyBeforeAI\":false,\"isKeyAI\":false,\"isNotNull\":true,\"successorElement\":\"c8389738-8681-4999-b27d-e8975578ba71\"},\"e256c205-056b-4b14-ae32-ff58da3c7600\":{\"classDefinition\":\"sap.cdw.querybuilder.Element\",\"name\":\"DATE\",\"label\":\"Posting Date\",\"newName\":\"DATE\",\"indexOrder\":1,\"expression\":\"DATE\",\"isCalculated\":true,\"dataType\":\"cds.Date\",\"length\":0,\"precision\":0,\"scale\":0,\"isMeasureBeforeAI\":false,\"isMeasureAI\":false,\"isKeyBeforeAI\":false,\"isKeyAI\":false,\"successorElement\":\"de9a87c7-42bc-44c3-a8b1-1b704ce7d530\"},\"ec0b77ce-999a-4dcb-966f-85a858bed0d5\":{\"classDefinition\":\"sap.cdw.querybuilder.Element\",\"name\":\"PRODUCT_ID\",\"label\":\"Product ID\",\"newName\":\"PRODUCT_ID\",\"indexOrder\":2,\"expression\":\"PRODUCT_ID\",\"isCalculated\":true,\"length\":5000,\"precision\":0,\"scale\":0,\"isMeasureBeforeAI\":false,\"isMeasureAI\":false,\"isKeyBeforeAI\":false,\"isKeyAI\":false,\"successorElement\":\"150c1ba2-44dd-4208-8903-38d77ad9a342\"},\"79c10a07-50b9-4be5-9a63-fa672afff071\":{\"classDefinition\":\"sap.cdw.querybuilder.Element\",\"name\":\"STORE_ID\",\"label\":\"Store ID\",\"newName\":\"STORE_ID\",\"indexOrder\":3,\"expression\":\"STORE_ID\",\"isCalculated\":true,\"length\":5000,\"precision\":0,\"scale\":0,\"isMeasureBeforeAI\":false,\"isMeasureAI\":false,\"isKeyBeforeAI\":false,\"isKeyAI\":false,\"successorElement\":\"a6a707ab-851e-43d1-a1ad-e8aee04fb88c\"},\"8d11f1ed-56f3-4c71-b891-abb135ac8927\":{\"classDefinition\":\"sap.cdw.querybuilder.Element\",\"name\":\"QUANTITY\",\"label\":\"Sold Quantity\",\"newName\":\"QUANTITY\",\"indexOrder\":4,\"expression\":\"QUANTITY\",\"isCalculated\":true,\"dataType\":\"cds.Integer64\",\"length\":0,\"precision\":0,\"scale\":0,\"isMeasureBeforeAI\":false,\"isMeasureAI\":false,\"isKeyBeforeAI\":false,\"isKeyAI\":false,\"successorElement\":\"79a07744-0cbd-474a-8f39-8033de53c486\"},\"fef5aeae-afe1-4cef-b18f-00a687fca033\":{\"classDefinition\":\"sap.cdw.querybuilder.Element\",\"name\":\"PRICE\",\"label\":\"Product Price\",\"newName\":\"PRICE\",\"indexOrder\":5,\"expression\":\"PRICE\",\"isCalculated\":true,\"dataType\":\"cds.Decimal\",\"length\":0,\"precision\":10,\"scale\":2,\"isMeasureBeforeAI\":false,\"isMeasureAI\":false,\"isKeyBeforeAI\":false,\"isKeyAI\":false,\"successorElement\":\"3627e0ca-e2cf-4e30-8e62-f74465748378\"},\"cab71143-88a4-4e3d-9dd3-e4dee63fcd59\":{\"classDefinition\":\"sap.cdw.querybuilder.Element\",\"name\":\"REVENUE\",\"label\":\"Revenue\",\"newName\":\"REVENUE\",\"indexOrder\":6,\"expression\":\"REVENUE\",\"isCalculated\":true,\"dataType\":\"cds.Decimal\",\"length\":0,\"precision\":10,\"scale\":2,\"isMeasureBeforeAI\":false,\"isMeasureAI\":false,\"isKeyBeforeAI\":false,\"isKeyAI\":false,\"successorElement\":\"d93dd12a-4e5c-4770-a65d-60dddaad8b61\"},\"bfc212d2-08b9-4308-b3c3-394944a9d6e8\":{\"classDefinition\":\"sap.cdw.querybuilder.Element\",\"name\":\"Calculated_1\",\"label\":\"Estimated Profit Margin\",\"newName\":\"PROFIT_MARGIN_EST\",\"indexOrder\":8,\"expression\":\"REVENUE-(QUANTITY*(PRICE*0,6))\",\"isCalculated\":true,\"dataType\":\"cds.Double\",\"length\":0,\"precision\":38,\"scale\":19,\"precisionsTable\":\"SAP.CURRENCY.VIEW.TCURX\",\"configurationTable\":\"SAP.CURRENCY.VIEW.TCURV\",\"prefactorsTable\":\"SAP.CURRENCY.VIEW.TCURF\",\"ratesTable\":\"SAP.CURRENCY.VIEW.TCURR\",\"notationsTable\":\"SAP.CURRENCY.VIEW.TCURN\",\"conversionCodesTable\":\"SAP.CURRENCY.VIEW.TCURC\",\"isMeasureBeforeAI\":false,\"isMeasureAI\":false,\"isKeyBeforeAI\":false,\"isKeyAI\":false,\"successorElement\":\"ce1eba68-e682-4c6c-80bd-a61d17460562\"},\"ddbcc65a-cc23-4cb1-94cf-88f331b2a3da\":{\"classDefinition\":\"sap.cdw.querybuilder.Element\",\"name\":\"Calculated_2\",\"label\":\"Tax Amount (20%)\",\"newName\":\"TAX_AMOUNT\",\"indexOrder\":7,\"expression\":\"REVENUE*0.20\",\"isCalculated\":true,\"dataType\":\"cds.Double\",\"length\":0,\"precision\":10,\"scale\":2,\"precisionsTable\":\"SAP.CURRENCY.VIEW.TCURX\",\"configurationTable\":\"SAP.CURRENCY.VIEW.TCURV\",\"prefactorsTable\":\"SAP.CURRENCY.VIEW.TCURF\",\"ratesTable\":\"SAP.CURRENCY.VIEW.TCURR\",\"notationsTable\":\"SAP.CURRENCY.VIEW.TCURN\",\"conversionCodesTable\":\"SAP.CURRENCY.VIEW.TCURC\",\"isMeasureBeforeAI\":false,\"isMeasureAI\":false,\"isKeyBeforeAI\":false,\"isKeyAI\":false,\"successorElement\":\"69e37b27-28bd-45af-b843-4c5c363767b4\"},\"7fb334c4-f978-429a-8698-fef05dc4cac0\":{\"classDefinition\":\"sap.cdw.querybuilder.Element\",\"name\":\"CURRENCY_CODE\",\"label\":\"Currency Code\",\"newName\":\"CURRENCY_CODE\",\"indexOrder\":9,\"expression\":\"CURRENCY_CODE\",\"isCalculated\":true,\"length\":100,\"precision\":0,\"scale\":0,\"isMeasureBeforeAI\":false,\"isMeasureAI\":false,\"isKeyBeforeAI\":false,\"isKeyAI\":false,\"successorElement\":\"1b52931d-6504-4aaf-8d5d-33e87ead6bc0\"},\"a0760d23-2a58-4410-b269-4a67ddb3a961\":{\"classDefinition\":\"sap.cdw.commonmodel.ElementMapping\",\"source\":\"c528ea66-a254-4f57-8898-99bdc2e29511\",\"target\":\"a586d58b-5c3f-4bfa-8701-778e9a6bbeb0\"},\"4d6c356a-d952-4ecd-b175-de07b557a779\":{\"classDefinition\":\"sap.cdw.querybuilder.ui.OutputSymbol\",\"x\":371.9999988079071,\"y\":-19.54878427403471,\"width\":140,\"height\":40,\"object\":\"639e5a57-c30b-4f4a-82d8-c83c04697429\"},\"64287f22-ac70-48dc-8223-e91e79db5450\":{\"classDefinition\":\"sap.cdw.querybuilder.ui.EntitySymbol\",\"name\":\"Entity Symbol 1\",\"x\":-487.9999988079071,\"y\":-13.7623213596519,\"width\":160,\"displayName\":\"Entity Symbol 1\",\"object\":\"22ded33e-9b7d-4c50-b976-87cb87481ba4\"},\"99c30680-4904-4d04-8022-b9fa9570faca\":{\"classDefinition\":\"sap.cdw.querybuilder.ui.CalculatedSymbol\",\"font\":\"bold 11px \\\"72\\\",\\\"72full\\\",Arial,Helvetica,sans-serif\",\"x\":-277.9999988079071,\"y\":-9.7623213596519,\"object\":\"35284417-b0ad-4091-8155-8f19473716af\"},\"bca45fb7-5306-4cd8-83e8-8a8c945aeb28\":{\"classDefinition\":\"sap.cdw.querybuilder.ui.AssociationSymbol\",\"points\":\"-327.9999988079071,6.237678640348101 -277.9999988079071,6.237678640348101\",\"contentOffsetX\":5,\"contentOffsetY\":5,\"sourceSymbol\":\"64287f22-ac70-48dc-8223-e91e79db5450\",\"targetSymbol\":\"99c30680-4904-4d04-8022-b9fa9570faca\"},\"fe2dae9b-db34-402b-ae36-8f2893532739\":{\"classDefinition\":\"sap.cdw.querybuilder.ui.RenameSymbol\",\"font\":\"bold 11px \\\"72\\\",\\\"72full\\\",Arial,Helvetica,sans-serif\",\"x\":-179.9999988079071,\"y\":-9.7623213596519,\"object\":\"379a28b4-6956-420a-a762-c9d435cef46f\"},\"3810e39e-d76f-4353-87a3-c476e78fc8db\":{\"classDefinition\":\"sap.cdw.querybuilder.ui.AssociationSymbol\",\"points\":\"-229.9999988079071,6.237678640348101 -179.9999988079071,6.237678640348101\",\"contentOffsetX\":5,\"contentOffsetY\":5,\"sourceSymbol\":\"99c30680-4904-4d04-8022-b9fa9570faca\",\"targetSymbol\":\"fe2dae9b-db34-402b-ae36-8f2893532739\"},\"4dc352ff-5179-475d-969c-5d53bf6e9122\":{\"classDefinition\":\"sap.cdw.querybuilder.ui.FilterSymbol\",\"font\":\"bold 11px \\\"72\\\",\\\"72full\\\",Arial,Helvetica,sans-serif\",\"x\":-2,\"y\":29.000000000000004,\"object\":\"cb7def6d-b6ea-413c-9411-edd6c34f9bd5\"},\"998a2021-6dc3-4172-920f-1c579b373bc7\":{\"classDefinition\":\"sap.cdw.querybuilder.ui.AssociationSymbol\",\"points\":\"-131.9999988079071,6.237678640348101 -96.99999940395355,6.237678640348101 -96.99999940395355,44.99999999999999 -2,44.99999999999999\",\"contentOffsetX\":5,\"contentOffsetY\":5,\"sourceSymbol\":\"fe2dae9b-db34-402b-ae36-8f2893532739\",\"targetSymbol\":\"4dc352ff-5179-475d-969c-5d53bf6e9122\"},\"1f9015f1-5a6e-4d54-affa-50d15dd408fe\":{\"classDefinition\":\"sap.cdw.querybuilder.ui.JoinSymbol\",\"font\":\"bold 11px \\\"72\\\",\\\"72full\\\",Arial,Helvetica,sans-serif\",\"x\":175.9999988079071,\"y\":-15.548784274034709,\"object\":\"91559401-9b84-451b-8644-d64cb5e394f0\"},\"0a586ffb-5507-4d2d-98dc-a2369d84e4f5\":{\"classDefinition\":\"sap.cdw.querybuilder.ui.AssociationSymbol\",\"points\":\"46,44.99999999999999 140.99999940395355,44.99999999999999 140.99999940395355,5.7845490592986195 175.9999988079071,5.7845490592986195\",\"contentOffsetX\":5,\"contentOffsetY\":5,\"sourceSymbol\":\"4dc352ff-5179-475d-969c-5d53bf6e9122\",\"targetSymbol\":\"1f9015f1-5a6e-4d54-affa-50d15dd408fe\",\"object\":\"91559401-9b84-451b-8644-d64cb5e394f0\"},\"5f603070-eb2b-41f7-a41a-ae083888d799\":{\"classDefinition\":\"sap.cdw.querybuilder.ui.EntitySymbol\",\"_height\":40,\"x\":-62,\"y\":-61,\"width\":168,\"object\":\"b338277a-94e2-4a4b-a4e7-11d44669ac98\"},\"25511b73-8cdd-467d-9b3d-8a8a8472286d\":{\"classDefinition\":\"sap.cdw.querybuilder.ui.AssociationSymbol\",\"isLeftInput\":false,\"points\":\"106,-41 140.99999940395355,-41 140.99999940395355,-4.882117607368052 175.9999988079071,-4.882117607368052\",\"contentOffsetX\":5,\"contentOffsetY\":5,\"sourceSymbol\":\"5f603070-eb2b-41f7-a41a-ae083888d799\",\"targetSymbol\":\"1f9015f1-5a6e-4d54-affa-50d15dd408fe\",\"object\":\"91559401-9b84-451b-8644-d64cb5e394f0\"},\"c4760fc2-44f9-44ac-8e68-9cb14aa6b00a\":{\"classDefinition\":\"sap.cdw.querybuilder.ui.RenameSymbol\",\"font\":\"bold 11px \\\"72\\\",\\\"72full\\\",Arial,Helvetica,sans-serif\",\"x\":273.9999988079071,\"y\":-15.548784274034709,\"object\":\"bf08d902-30d0-4ce9-a747-c1522fcca279\"},\"f44bb76d-2aca-43e4-83ba-969884b19d40\":{\"classDefinition\":\"sap.cdw.querybuilder.ui.AssociationSymbol\",\"points\":\"223.9999988079071,0.4512157259652909 273.9999988079071,0.4512157259652909\",\"contentOffsetX\":5,\"contentOffsetY\":5,\"sourceSymbol\":\"1f9015f1-5a6e-4d54-affa-50d15dd408fe\",\"targetSymbol\":\"c4760fc2-44f9-44ac-8e68-9cb14aa6b00a\"},\"c51ae036-3def-462d-acdc-af6d57e83709\":{\"classDefinition\":\"sap.cdw.querybuilder.ui.AssociationSymbol\",\"points\":\"321.9999988079071,0.4512157259652909 371.9999988079071,0.4512157259652909\",\"contentOffsetX\":5,\"contentOffsetY\":5,\"sourceSymbol\":\"c4760fc2-44f9-44ac-8e68-9cb14aa6b00a\",\"targetSymbol\":\"4d6c356a-d952-4ecd-b175-de07b557a779\"},\"8ee26df7-4c06-4e39-a06f-bd8703d9929b\":{\"classDefinition\":\"sap.cdw.commonmodel.ReferenceEntity\"},\"0cc209b9-a62b-460f-af2d-e386e7b62305\":{\"classDefinition\":\"sap.cdw.querybuilder.Element\",\"name\":\"STORE_ID\",\"label\":\"STORE_ID\",\"newName\":\"STORE_ID\",\"indexOrder\":0,\"isKey\":true,\"length\":5000,\"precision\":0,\"scale\":0,\"isMeasureBeforeAI\":false,\"isMeasureAI\":false,\"isKeyBeforeAI\":false,\"isKeyAI\":false,\"isDimension\":true,\"isNotNull\":true,\"successorElement\":\"9739f211-98e0-48e4-af81-2aefdf7ed12c\"},\"6865015a-f323-4be3-a56b-bbd827e897c4\":{\"classDefinition\":\"sap.cdw.querybuilder.Element\",\"name\":\"STORE_NAME\",\"label\":\"STORE_NAME\",\"newName\":\"STORE_NAME\",\"indexOrder\":1,\"length\":5000,\"precision\":0,\"scale\":0,\"isMeasureBeforeAI\":false,\"isMeasureAI\":false,\"isKeyBeforeAI\":false,\"isKeyAI\":false,\"isDimension\":true,\"successorElement\":\"f29d9287-55c4-4424-9cba-b394818257b1\"},\"a47c9157-1859-4d61-a477-83c1dc8b3675\":{\"classDefinition\":\"sap.cdw.querybuilder.Element\",\"name\":\"CITY\",\"label\":\"CITY\",\"newName\":\"CITY\",\"indexOrder\":2,\"length\":5000,\"precision\":0,\"scale\":0,\"isMeasureBeforeAI\":false,\"isMeasureAI\":false,\"isKeyBeforeAI\":false,\"isKeyAI\":false,\"isDimension\":true,\"successorElement\":\"5e82778f-752c-43fc-a97f-d687acc7b7a1\"},\"597d4025-c6bd-4322-9e4b-e18cd3f1c528\":{\"classDefinition\":\"sap.cdw.querybuilder.Element\",\"name\":\"REGION\",\"label\":\"REGION\",\"newName\":\"REGION\",\"indexOrder\":3,\"length\":5000,\"precision\":0,\"scale\":0,\"isMeasureBeforeAI\":false,\"isMeasureAI\":false,\"isKeyBeforeAI\":false,\"isKeyAI\":false,\"isDimension\":true,\"successorElement\":\"61995cda-e230-41bb-935d-40bc014ef58e\"},\"a46c0616-545b-4319-9209-e154defc2d38\":{\"classDefinition\":\"sap.cdw.querybuilder.Element\",\"name\":\"MANAGER_EMAIL\",\"label\":\"MANAGER_EMAIL\",\"newName\":\"MANAGER_EMAIL\",\"indexOrder\":4,\"length\":5000,\"precision\":0,\"scale\":0,\"isMeasureBeforeAI\":false,\"isMeasureAI\":false,\"isKeyBeforeAI\":false,\"isKeyAI\":false,\"isDimension\":true,\"successorElement\":\"e459d933-4f4b-4b36-ab5c-289fa819fd58\"},\"8a5765d8-7139-4cef-8435-71ab0c3bbcf6\":{\"classDefinition\":\"sap.cdw.commonmodel.ElementMapping\",\"source\":\"79c10a07-50b9-4be5-9a63-fa672afff071\",\"target\":\"0cc209b9-a62b-460f-af2d-e386e7b62305\"},\"c8389738-8681-4999-b27d-e8975578ba71\":{\"classDefinition\":\"sap.cdw.querybuilder.Element\",\"name\":\"TRANSACTION_ID\",\"label\":\"Transaction ID\",\"newName\":\"TRANSACTION_ID\",\"indexOrder\":0,\"expression\":\"TRANSACTION_ID\",\"isCalculated\":true,\"isKey\":true,\"length\":5000,\"precision\":0,\"scale\":0,\"isMeasureBeforeAI\":false,\"isMeasureAI\":false,\"isKeyBeforeAI\":false,\"isKeyAI\":false,\"isNotNull\":true,\"successorElement\":\"b50f5ec2-cd73-4d04-b5c3-f96eb2d8ed4a\"},\"de9a87c7-42bc-44c3-a8b1-1b704ce7d530\":{\"classDefinition\":\"sap.cdw.querybuilder.Element\",\"name\":\"DATE\",\"label\":\"Posting Date\",\"newName\":\"DATE\",\"indexOrder\":2,\"expression\":\"DATE\",\"isCalculated\":true,\"dataType\":\"cds.Date\",\"length\":0,\"precision\":0,\"scale\":0,\"isMeasureBeforeAI\":false,\"isMeasureAI\":false,\"isKeyBeforeAI\":false,\"isKeyAI\":false,\"successorElement\":\"8d3cc846-e09c-4e16-9753-7bd0655a7ec2\"},\"150c1ba2-44dd-4208-8903-38d77ad9a342\":{\"classDefinition\":\"sap.cdw.querybuilder.Element\",\"name\":\"PRODUCT_ID\",\"label\":\"Product ID\",\"newName\":\"PRODUCT_ID\",\"indexOrder\":4,\"expression\":\"PRODUCT_ID\",\"isCalculated\":true,\"length\":5000,\"precision\":0,\"scale\":0,\"isMeasureBeforeAI\":false,\"isMeasureAI\":false,\"isKeyBeforeAI\":false,\"isKeyAI\":false,\"successorElement\":\"5c3a86f8-6a84-4984-bfd1-9601e4a52e68\"},\"a6a707ab-851e-43d1-a1ad-e8aee04fb88c\":{\"classDefinition\":\"sap.cdw.querybuilder.Element\",\"name\":\"STORE_ID\",\"label\":\"Store ID\",\"newName\":\"STORE_ID\",\"indexOrder\":6,\"expression\":\"STORE_ID\",\"isCalculated\":true,\"length\":5000,\"precision\":0,\"scale\":0,\"isMeasureBeforeAI\":false,\"isMeasureAI\":false,\"isKeyBeforeAI\":false,\"isKeyAI\":false,\"successorElement\":\"3d613364-ce15-4030-838b-baa25fd7088e\"},\"79a07744-0cbd-474a-8f39-8033de53c486\":{\"classDefinition\":\"sap.cdw.querybuilder.Element\",\"name\":\"QUANTITY\",\"label\":\"Sold Quantity\",\"newName\":\"QUANTITY\",\"indexOrder\":8,\"expression\":\"QUANTITY\",\"isCalculated\":true,\"dataType\":\"cds.Integer64\",\"length\":0,\"precision\":0,\"scale\":0,\"isMeasureBeforeAI\":false,\"isMeasureAI\":false,\"isKeyBeforeAI\":false,\"isKeyAI\":false,\"successorElement\":\"c5a5d174-9a16-4a36-b059-4071ef9cd8eb\"},\"3627e0ca-e2cf-4e30-8e62-f74465748378\":{\"classDefinition\":\"sap.cdw.querybuilder.Element\",\"name\":\"PRICE\",\"label\":\"Product Price\",\"newName\":\"PRICE\",\"indexOrder\":10,\"expression\":\"PRICE\",\"isCalculated\":true,\"dataType\":\"cds.Decimal\",\"length\":0,\"precision\":10,\"scale\":2,\"isMeasureBeforeAI\":false,\"isMeasureAI\":false,\"isKeyBeforeAI\":false,\"isKeyAI\":false,\"successorElement\":\"2d0aca42-0ba7-4874-b670-62a717b2453d\"},\"d93dd12a-4e5c-4770-a65d-60dddaad8b61\":{\"classDefinition\":\"sap.cdw.querybuilder.Element\",\"name\":\"REVENUE\",\"label\":\"Revenue\",\"newName\":\"REVENUE\",\"indexOrder\":11,\"expression\":\"REVENUE\",\"isCalculated\":true,\"dataType\":\"cds.Decimal\",\"length\":0,\"precision\":10,\"scale\":2,\"isMeasureBeforeAI\":false,\"isMeasureAI\":false,\"isKeyBeforeAI\":false,\"isKeyAI\":false,\"successorElement\":\"fa9533fc-acbe-4e28-98b3-56fc71f2f48c\"},\"ce1eba68-e682-4c6c-80bd-a61d17460562\":{\"classDefinition\":\"sap.cdw.querybuilder.Element\",\"name\":\"Calculated_1\",\"label\":\"Estimated Profit Margin\",\"newName\":\"PROFIT_MARGIN_EST\",\"indexOrder\":13,\"expression\":\"REVENUE-(QUANTITY*(PRICE*0,6))\",\"isCalculated\":true,\"dataType\":\"cds.Double\",\"length\":0,\"precision\":38,\"scale\":19,\"precisionsTable\":\"SAP.CURRENCY.VIEW.TCURX\",\"configurationTable\":\"SAP.CURRENCY.VIEW.TCURV\",\"prefactorsTable\":\"SAP.CURRENCY.VIEW.TCURF\",\"ratesTable\":\"SAP.CURRENCY.VIEW.TCURR\",\"notationsTable\":\"SAP.CURRENCY.VIEW.TCURN\",\"conversionCodesTable\":\"SAP.CURRENCY.VIEW.TCURC\",\"isMeasureBeforeAI\":false,\"isMeasureAI\":false,\"isKeyBeforeAI\":false,\"isKeyAI\":false,\"successorElement\":\"122b7716-8e6c-4287-b131-d1b2c1c6be16\"},\"69e37b27-28bd-45af-b843-4c5c363767b4\":{\"classDefinition\":\"sap.cdw.querybuilder.Element\",\"name\":\"Calculated_2\",\"label\":\"Tax Amount (20%)\",\"newName\":\"TAX_AMOUNT\",\"indexOrder\":12,\"expression\":\"REVENUE*0.20\",\"isCalculated\":true,\"dataType\":\"cds.Double\",\"length\":0,\"precision\":10,\"scale\":2,\"precisionsTable\":\"SAP.CURRENCY.VIEW.TCURX\",\"configurationTable\":\"SAP.CURRENCY.VIEW.TCURV\",\"prefactorsTable\":\"SAP.CURRENCY.VIEW.TCURF\",\"ratesTable\":\"SAP.CURRENCY.VIEW.TCURR\",\"notationsTable\":\"SAP.CURRENCY.VIEW.TCURN\",\"conversionCodesTable\":\"SAP.CURRENCY.VIEW.TCURC\",\"isMeasureBeforeAI\":false,\"isMeasureAI\":false,\"isKeyBeforeAI\":false,\"isKeyAI\":false,\"successorElement\":\"0504b0a7-5807-4966-b0fc-d891f2751621\"},\"1b52931d-6504-4aaf-8d5d-33e87ead6bc0\":{\"classDefinition\":\"sap.cdw.querybuilder.Element\",\"name\":\"CURRENCY_CODE\",\"label\":\"Currency Code\",\"newName\":\"CURRENCY_CODE\",\"indexOrder\":14,\"expression\":\"CURRENCY_CODE\",\"isCalculated\":true,\"length\":100,\"precision\":0,\"scale\":0,\"isMeasureBeforeAI\":false,\"isMeasureAI\":false,\"isKeyBeforeAI\":false,\"isKeyAI\":false,\"successorElement\":\"3cb372a4-75e0-4561-9f99-ef7c60566744\"},\"9739f211-98e0-48e4-af81-2aefdf7ed12c\":{\"classDefinition\":\"sap.cdw.querybuilder.Element\",\"name\":\"STORE_ID\",\"label\":\"STORE_ID\",\"newName\":\"STORE_ID\",\"indexOrder\":1,\"isKey\":true,\"length\":5000,\"precision\":0,\"scale\":0,\"isMeasureBeforeAI\":false,\"isMeasureAI\":false,\"isKeyBeforeAI\":false,\"isKeyAI\":false,\"isDimension\":true,\"isNotNull\":true,\"successorElement\":\"33300e57-752e-478f-b6b6-fd716e06c12d\"},\"f29d9287-55c4-4424-9cba-b394818257b1\":{\"classDefinition\":\"sap.cdw.querybuilder.Element\",\"name\":\"STORE_NAME\",\"label\":\"STORE_NAME\",\"newName\":\"STORE_NAME\",\"indexOrder\":3,\"length\":5000,\"precision\":0,\"scale\":0,\"isMeasureBeforeAI\":false,\"isMeasureAI\":false,\"isKeyBeforeAI\":false,\"isKeyAI\":false,\"isDimension\":true,\"successorElement\":\"0c4ab00b-b8cf-4210-9ccb-4684929dcbbc\"},\"5e82778f-752c-43fc-a97f-d687acc7b7a1\":{\"classDefinition\":\"sap.cdw.querybuilder.Element\",\"name\":\"CITY\",\"label\":\"CITY\",\"newName\":\"CITY\",\"indexOrder\":5,\"length\":5000,\"precision\":0,\"scale\":0,\"isMeasureBeforeAI\":false,\"isMeasureAI\":false,\"isKeyBeforeAI\":false,\"isKeyAI\":false,\"isDimension\":true,\"successorElement\":\"f1efb7ae-34bc-45e3-9541-30aee9483353\"},\"61995cda-e230-41bb-935d-40bc014ef58e\":{\"classDefinition\":\"sap.cdw.querybuilder.Element\",\"name\":\"REGION\",\"label\":\"REGION\",\"newName\":\"REGION\",\"indexOrder\":7,\"length\":5000,\"precision\":0,\"scale\":0,\"isMeasureBeforeAI\":false,\"isMeasureAI\":false,\"isKeyBeforeAI\":false,\"isKeyAI\":false,\"isDimension\":true,\"successorElement\":\"8ee3fe19-ce30-48a8-858f-3c7e6cd6281c\"},\"e459d933-4f4b-4b36-ab5c-289fa819fd58\":{\"classDefinition\":\"sap.cdw.querybuilder.Element\",\"name\":\"MANAGER_EMAIL\",\"label\":\"MANAGER_EMAIL\",\"newName\":\"MANAGER_EMAIL\",\"indexOrder\":9,\"length\":5000,\"precision\":0,\"scale\":0,\"isMeasureBeforeAI\":false,\"isMeasureAI\":false,\"isKeyBeforeAI\":false,\"isKeyAI\":false,\"isDimension\":true,\"successorElement\":\"7d6b2c8f-c139-43c8-ad87-a343237e6a95\"},\"b50f5ec2-cd73-4d04-b5c3-f96eb2d8ed4a\":{\"classDefinition\":\"sap.cdw.querybuilder.Element\",\"name\":\"TRANSACTION_ID\",\"label\":\"Transaction ID\",\"newName\":\"TRANSACTION_ID\",\"indexOrder\":0,\"expression\":\"TRANSACTION_ID\",\"isCalculated\":true,\"isKey\":true,\"length\":5000,\"precision\":0,\"scale\":0,\"isMeasureBeforeAI\":false,\"isMeasureAI\":false,\"isKeyBeforeAI\":false,\"isKeyAI\":false,\"isNotNull\":true,\"successorElement\":\"3b213459-d831-4fdc-9234-a60e9f80eb02\"},\"8d3cc846-e09c-4e16-9753-7bd0655a7ec2\":{\"classDefinition\":\"sap.cdw.querybuilder.Element\",\"name\":\"DATE\",\"label\":\"Posting Date\",\"newName\":\"DATE\",\"indexOrder\":2,\"expression\":\"DATE\",\"isCalculated\":true,\"dataType\":\"cds.Date\",\"length\":0,\"precision\":0,\"scale\":0,\"isMeasureBeforeAI\":false,\"isMeasureAI\":false,\"isKeyBeforeAI\":false,\"isKeyAI\":false,\"successorElement\":\"54589720-ac52-4d63-9bb9-de2408469d2a\"},\"5c3a86f8-6a84-4984-bfd1-9601e4a52e68\":{\"classDefinition\":\"sap.cdw.querybuilder.Element\",\"name\":\"PRODUCT_ID\",\"label\":\"Product ID\",\"newName\":\"PRODUCT_ID\",\"indexOrder\":4,\"expression\":\"PRODUCT_ID\",\"isCalculated\":true,\"length\":5000,\"precision\":0,\"scale\":0,\"isMeasureBeforeAI\":false,\"isMeasureAI\":false,\"isKeyBeforeAI\":false,\"isKeyAI\":false,\"successorElement\":\"c528ea66-a254-4f57-8898-99bdc2e29511\"},\"3d613364-ce15-4030-838b-baa25fd7088e\":{\"classDefinition\":\"sap.cdw.querybuilder.Element\",\"name\":\"STORE_ID\",\"label\":\"Store ID\",\"newName\":\"STORE_ID\",\"indexOrder\":6,\"expression\":\"STORE_ID\",\"isCalculated\":true,\"length\":5000,\"precision\":0,\"scale\":0,\"isMeasureBeforeAI\":false,\"isMeasureAI\":false,\"isKeyBeforeAI\":false,\"isKeyAI\":false,\"successorElement\":\"aa6e3e26-17de-43b0-be5b-f7ba380279c7\"},\"c5a5d174-9a16-4a36-b059-4071ef9cd8eb\":{\"classDefinition\":\"sap.cdw.querybuilder.Element\",\"name\":\"QUANTITY\",\"label\":\"Sold Quantity\",\"newName\":\"QUANTITY\",\"indexOrder\":8,\"expression\":\"QUANTITY\",\"isCalculated\":true,\"dataType\":\"cds.Integer64\",\"length\":0,\"precision\":0,\"scale\":0,\"isMeasureBeforeAI\":false,\"isMeasureAI\":false,\"isKeyBeforeAI\":false,\"isKeyAI\":false,\"successorElement\":\"a9d514cb-a2f3-4ed6-adf1-25256518f1e1\"},\"2d0aca42-0ba7-4874-b670-62a717b2453d\":{\"classDefinition\":\"sap.cdw.querybuilder.Element\",\"name\":\"PRICE\",\"label\":\"Product Price\",\"newName\":\"PRICE\",\"indexOrder\":10,\"expression\":\"PRICE\",\"isCalculated\":true,\"dataType\":\"cds.Decimal\",\"length\":0,\"precision\":10,\"scale\":2,\"isMeasureBeforeAI\":false,\"isMeasureAI\":false,\"isKeyBeforeAI\":false,\"isKeyAI\":false,\"successorElement\":\"b5603e3b-18b8-42b7-b948-79f801a6b859\"},\"fa9533fc-acbe-4e28-98b3-56fc71f2f48c\":{\"classDefinition\":\"sap.cdw.querybuilder.Element\",\"name\":\"REVENUE\",\"label\":\"Revenue\",\"newName\":\"REVENUE\",\"indexOrder\":11,\"expression\":\"REVENUE\",\"isCalculated\":true,\"dataType\":\"cds.Decimal\",\"length\":0,\"precision\":10,\"scale\":2,\"isMeasureBeforeAI\":false,\"isMeasureAI\":false,\"isKeyBeforeAI\":false,\"isKeyAI\":false,\"successorElement\":\"d8b21f9a-b7ce-4244-abb2-7b55950f1840\"},\"122b7716-8e6c-4287-b131-d1b2c1c6be16\":{\"classDefinition\":\"sap.cdw.querybuilder.Element\",\"name\":\"Calculated_1\",\"label\":\"Estimated Profit Margin\",\"newName\":\"PROFIT_MARGIN_EST\",\"indexOrder\":13,\"expression\":\"REVENUE-(QUANTITY*(PRICE*0,6))\",\"isCalculated\":true,\"dataType\":\"cds.Double\",\"length\":0,\"precision\":38,\"scale\":19,\"precisionsTable\":\"SAP.CURRENCY.VIEW.TCURX\",\"configurationTable\":\"SAP.CURRENCY.VIEW.TCURV\",\"prefactorsTable\":\"SAP.CURRENCY.VIEW.TCURF\",\"ratesTable\":\"SAP.CURRENCY.VIEW.TCURR\",\"notationsTable\":\"SAP.CURRENCY.VIEW.TCURN\",\"conversionCodesTable\":\"SAP.CURRENCY.VIEW.TCURC\",\"isMeasureBeforeAI\":false,\"isMeasureAI\":false,\"isKeyBeforeAI\":false,\"isKeyAI\":false,\"successorElement\":\"96f8e1d7-3a16-4333-847c-1c6522d63add\"},\"0504b0a7-5807-4966-b0fc-d891f2751621\":{\"classDefinition\":\"sap.cdw.querybuilder.Element\",\"name\":\"Calculated_2\",\"label\":\"Tax Amount (20%)\",\"newName\":\"TAX_AMOUNT\",\"indexOrder\":12,\"expression\":\"REVENUE*0.20\",\"isCalculated\":true,\"dataType\":\"cds.Double\",\"length\":0,\"precision\":10,\"scale\":2,\"precisionsTable\":\"SAP.CURRENCY.VIEW.TCURX\",\"configurationTable\":\"SAP.CURRENCY.VIEW.TCURV\",\"prefactorsTable\":\"SAP.CURRENCY.VIEW.TCURF\",\"ratesTable\":\"SAP.CURRENCY.VIEW.TCURR\",\"notationsTable\":\"SAP.CURRENCY.VIEW.TCURN\",\"conversionCodesTable\":\"SAP.CURRENCY.VIEW.TCURC\",\"isMeasureBeforeAI\":false,\"isMeasureAI\":false,\"isKeyBeforeAI\":false,\"isKeyAI\":false,\"successorElement\":\"2c21f28d-6594-4482-8192-6ae5928e4d60\"},\"3cb372a4-75e0-4561-9f99-ef7c60566744\":{\"classDefinition\":\"sap.cdw.querybuilder.Element\",\"name\":\"CURRENCY_CODE\",\"label\":\"Currency Code\",\"newName\":\"CURRENCY_CODE\",\"indexOrder\":14,\"expression\":\"CURRENCY_CODE\",\"isCalculated\":true,\"length\":100,\"precision\":0,\"scale\":0,\"isMeasureBeforeAI\":false,\"isMeasureAI\":false,\"isKeyBeforeAI\":false,\"isKeyAI\":false,\"successorElement\":\"96a4da47-aecd-419f-ae5d-ba341eda751b\"},\"33300e57-752e-478f-b6b6-fd716e06c12d\":{\"classDefinition\":\"sap.cdw.querybuilder.Element\",\"name\":\"STORE_ID\",\"label\":\"STORE_ID\",\"newName\":\"STORE_ID\",\"isRemoved\":true,\"indexOrder\":1,\"isKey\":true,\"length\":5000,\"precision\":0,\"scale\":0,\"isMeasureBeforeAI\":false,\"isMeasureAI\":false,\"isKeyBeforeAI\":false,\"isKeyAI\":false,\"isDimension\":true,\"isNotNull\":true},\"0c4ab00b-b8cf-4210-9ccb-4684929dcbbc\":{\"classDefinition\":\"sap.cdw.querybuilder.Element\",\"name\":\"STORE_NAME\",\"label\":\"Store Name\",\"newName\":\"STORE_NAME\",\"indexOrder\":3,\"length\":5000,\"precision\":0,\"scale\":0,\"isMeasureBeforeAI\":false,\"isMeasureAI\":false,\"isKeyBeforeAI\":false,\"isKeyAI\":false,\"isDimension\":true,\"successorElement\":\"65a9ff14-2487-4cb2-9852-83784310a8a0\"},\"f1efb7ae-34bc-45e3-9541-30aee9483353\":{\"classDefinition\":\"sap.cdw.querybuilder.Element\",\"name\":\"CITY\",\"label\":\"City\",\"newName\":\"CITY\",\"indexOrder\":5,\"length\":5000,\"precision\":0,\"scale\":0,\"isMeasureBeforeAI\":false,\"isMeasureAI\":false,\"isKeyBeforeAI\":false,\"isKeyAI\":false,\"isDimension\":true,\"successorElement\":\"258c421b-0089-4f3c-b7d2-1b88e508eeac\"},\"8ee3fe19-ce30-48a8-858f-3c7e6cd6281c\":{\"classDefinition\":\"sap.cdw.querybuilder.Element\",\"name\":\"REGION\",\"label\":\"Region\",\"newName\":\"REGION\",\"indexOrder\":7,\"length\":5000,\"precision\":0,\"scale\":0,\"isMeasureBeforeAI\":false,\"isMeasureAI\":false,\"isKeyBeforeAI\":false,\"isKeyAI\":false,\"isDimension\":true,\"successorElement\":\"487e66e5-ca7a-49f4-8d68-b50c3b0df361\"},\"7d6b2c8f-c139-43c8-ad87-a343237e6a95\":{\"classDefinition\":\"sap.cdw.querybuilder.Element\",\"name\":\"MANAGER_EMAIL\",\"label\":\"Manager Email\",\"newName\":\"MANAGER_EMAIL\",\"indexOrder\":9,\"length\":5000,\"precision\":0,\"scale\":0,\"isMeasureBeforeAI\":false,\"isMeasureAI\":false,\"isKeyBeforeAI\":false,\"isKeyAI\":false,\"isDimension\":true,\"successorElement\":\"bb613fd2-ee00-4b8e-8276-7362b70d0b14\"},\"eb2af216-daa5-4711-b385-2f5828b436fd\":{\"classDefinition\":\"sap.cdw.commonmodel.ViewDataAccessControl\",\"name\":\"DAC_REGIONAL_SECURITY\",\"view\":\"639e5a57-c30b-4f4a-82d8-c83c04697429\",\"dataAccessControl\":\"3f7a1df7-69f2-44e5-bb5b-d7ad0dd7e1f3\",\"mappings\":{\"e73652b5-b69a-4e70-879a-86e7ce230718\":{}}},\"38e2a7a0-32ce-400c-b44b-c3c5c2b68512\":{\"classDefinition\":\"sap.cdw.commonmodel.Element\",\"isMeasureBeforeAI\":false,\"isMeasureAI\":false,\"isKeyBeforeAI\":false,\"isKeyAI\":false,\"name\":\"REGION\",\"label\":\"Region\",\"length\":5000,\"precision\":0,\"scale\":0,\"indexOrder\":0},\"e73652b5-b69a-4e70-879a-86e7ce230718\":{\"classDefinition\":\"sap.cdw.commonmodel.ElementMapping\",\"source\":\"487e66e5-ca7a-49f4-8d68-b50c3b0df361\",\"target\":\"38e2a7a0-32ce-400c-b44b-c3c5c2b68512\"},\"e344db23-2f88-4a40-bfe2-4e9534bd38a9\":{\"classDefinition\":\"sap.cdw.commonmodel.LevelBasedHierarchy\",\"name\":\"H_PRODUCT_STRUCTURE\",\"label\":\"Product Commercial Structure\",\"levels\":{\"04c487ca-3a58-4f90-8648-8feac23e1f9e\":{},\"e6fd8d02-1b6d-4388-8600-3f7665c68803\":{},\"a62f9e3e-5050-4cd2-915d-88b987e380f1\":{}}},\"04c487ca-3a58-4f90-8648-8feac23e1f9e\":{\"classDefinition\":\"sap.cdw.commonmodel.LevelElement\",\"indexOrder\":0,\"element\":\"2df55ed6-0015-400c-9ece-f352b0efe3c8\"},\"e6fd8d02-1b6d-4388-8600-3f7665c68803\":{\"classDefinition\":\"sap.cdw.commonmodel.LevelElement\",\"indexOrder\":1,\"element\":\"92962c31-6da6-4b54-8e4e-a32537113f3a\"},\"a62f9e3e-5050-4cd2-915d-88b987e380f1\":{\"classDefinition\":\"sap.cdw.commonmodel.LevelElement\",\"indexOrder\":2,\"element\":\"67703bcd-f3c6-41c3-8826-bda9b0e10002\"},\"e98b897e-3d33-4338-973c-66389c804727\":{\"classDefinition\":\"sap.cdw.commonmodel.LevelBasedHierarchy\",\"name\":\"H_STORE_GEOGRAPHY\",\"label\":\"Global Store Geography\",\"levels\":{\"26faafe6-159f-47a1-a0cd-6f72119b51f4\":{},\"6e95ef54-9c39-4069-8509-6663d9a4947f\":{},\"1cc4512c-6ad1-4c56-b385-7929e10da08a\":{}}},\"26faafe6-159f-47a1-a0cd-6f72119b51f4\":{\"classDefinition\":\"sap.cdw.commonmodel.LevelElement\",\"indexOrder\":0,\"element\":\"597d4025-c6bd-4322-9e4b-e18cd3f1c528\"},\"6e95ef54-9c39-4069-8509-6663d9a4947f\":{\"classDefinition\":\"sap.cdw.commonmodel.LevelElement\",\"indexOrder\":1,\"element\":\"a47c9157-1859-4d61-a477-83c1dc8b3675\"},\"1cc4512c-6ad1-4c56-b385-7929e10da08a\":{\"classDefinition\":\"sap.cdw.commonmodel.LevelElement\",\"indexOrder\":2,\"element\":\"6865015a-f323-4be3-a56b-bbd827e897c4\"}}}"
+    }
+  },
+  "$version": "1.0"
+}
